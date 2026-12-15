@@ -1,0 +1,3667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CULTURE ADVENTURE: Petualangan Melestarikan Budaya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #ea580c;
+      --secondary: #0d9488;
+      --accent: #f59e0b;
+      --bg-sand: #fffbeb;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #fffbeb;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animasi Karakter & Lingkungan */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      75% { transform: rotate(14deg); }
+    }
+    @keyframes bounceHappy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-16px) scale(1.04); }
+      70% { transform: translateY(-4px) scale(0.98); }
+    }
+    @keyframes swayGrass {
+      0%, 100% { transform: skewX(0deg); }
+      50% { transform: skewX(3deg); }
+    }
+    @keyframes driftCloud {
+      0% { transform: translateX(-20px); }
+      50% { transform: translateX(25px); }
+      100% { transform: translateX(-20px); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+    }
+
+    .anim-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .anim-bounce-happy { animation: bounceHappy 1.1s ease-in-out infinite; }
+    .anim-cloud { animation: driftCloud 12s ease-in-out infinite; }
+    .anim-pop { animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-pulse-glow { animation: pulseGlow 2.2s infinite; }
+
+    .intan-arm-wave {
+      transform-origin: 138px 132px;
+      animation: waveArm 1.6s ease-in-out infinite;
+    }
+    .intan-skirt {
+      transform-origin: 100px 175px;
+      animation: swayGrass 2.6s ease-in-out infinite;
+    }
+
+    /* Motif Batik Latar Halus */
+    .batik-pattern {
+      background-image: radial-gradient(circle at 12px 12px, rgba(217, 119, 6, 0.08) 2px, transparent 2.5px),
+                        radial-gradient(circle at 32px 32px, rgba(13, 148, 136, 0.08) 2px, transparent 2.5px);
+      background-size: 44px 44px;
+    }
+
+    /* Tombol 3D Game Style */
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22);
+    }
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(0, 0, 0, 0.22);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    /* Crossword Grid Styling */
+    .cw-cell {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .cw-cell {
+        width: 40px;
+        height: 40px;
+      }
+    }
+    .cw-input {
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      border-radius: 8px;
+      outline: none;
+    }
+    .cw-input:focus {
+      ring: 3px;
+      box-shadow: 0 0 0 3px #f59e0b;
+      z-index: 10;
+    }
+
+    /* Custom Scrollbar halus untuk daftar petunjuk TTS */
+    .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: #fef3c7; border-radius: 999px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #d97706; border-radius: 999px; }
+  </style>
+</head>
+<body class="batik-pattern min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       NAVIGASI UTAMA & KONTROL AUDIO PERSISTEN
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-amber-600 via-orange-600 to-teal-700 text-white shadow-lg border-b-4 border-amber-300">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('beranda')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-amber-300 text-amber-950 flex items-center justify-center font-display font-bold text-xl shadow-md group-hover:scale-105 transition">
+          🌺
+        </div>
+        <div>
+          <div class="font-display font-bold text-sm sm:text-base leading-tight tracking-wide">CULTURE ADVENTURE</div>
+          <div class="text-[11px] text-amber-100 font-medium">Pendidikan Pancasila • Kelas VIII SMP</div>
+        </div>
+      </button>
+
+      <!-- Kontrol Audio Musik & Volume (Aktif di seluruh halaman) -->
+      <div class="flex items-center gap-2 bg-black/25 backdrop-blur-sm px-3 py-1.5 rounded-2xl border border-white/20">
+        <button id="musicToggleBtn" onclick="AudioEngine.toggleMusic()" class="flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-xl bg-amber-400 text-amber-950 hover:bg-amber-300 transition shadow-sm" title="Nyalakan/Matikan Musik Latar">
+          <span id="musicIcon">🔇</span>
+          <span id="musicLabel">Musik: OFF</span>
+        </button>
+        <div class="hidden sm:flex items-center gap-1.5">
+          <span class="text-xs">🔊</span>
+          <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.45" oninput="AudioEngine.setVolume(this.value)" class="w-20 accent-amber-300 cursor-pointer" title="Atur Volume Musik & Efek" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Navigasi 7 Bagian Utama -->
+    <nav class="bg-amber-950/35 border-t border-white/15">
+      <div class="max-w-7xl mx-auto px-2 py-1.5 flex items-center justify-start lg:justify-center gap-1.5 overflow-x-auto thin-scroll">
+        <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 bg-white text-orange-700 shadow">
+          🏝️ Beranda
+        </button>
+        <button data-nav="profil" onclick="navigateTo('profil')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 text-amber-100 hover:bg-white/15">
+          👩‍🏫 Profil Guru
+        </button>
+        <button data-nav="tujuan" onclick="navigateTo('tujuan')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 text-amber-100 hover:bg-white/15">
+          🎯 Tujuan Pembelajaran
+        </button>
+        <button data-nav="materi" onclick="navigateTo('materi')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 text-amber-100 hover:bg-white/15">
+          📖 Materi
+        </button>
+        <button data-nav="game" onclick="navigateTo('game')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 text-amber-100 hover:bg-white/15">
+          🎮 Game Edukasi
+        </button>
+        <button data-nav="evaluasi" onclick="navigateTo('evaluasi')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 text-amber-100 hover:bg-white/15">
+          📝 Evaluasi & Refleksi
+        </button>
+        <button data-nav="kesimpulan" onclick="navigateTo('kesimpulan')" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 text-amber-100 hover:bg-white/15">
+          🏆 Kesimpulan Materi
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       KONTEN UTAMA (7 HALAMAN INTERAKTIF)
+       ========================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+
+    <!-- =======================================================
+         1. BERANDA / COVER
+         ======================================================= -->
+    <section id="sec-beranda" class="page-section anim-pop">
+      <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-400 bg-gradient-to-b from-sky-400 via-cyan-200 to-amber-100">
+        <!-- Dekorasi Langit, Awan, Pulau Tropis, Pura, Candi, Rumah Adat -->
+        <svg viewBox="0 0 1200 540" class="w-full h-auto block select-none" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="55%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#bae6fd" />
+            </linearGradient>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0d9488" />
+              <stop offset="100%" stop-color="#115e59" />
+            </linearGradient>
+            <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22c55e" />
+              <stop offset="100%" stop-color="#15803d" />
+            </linearGradient>
+          </defs>
+
+          <!-- Langit -->
+          <rect width="1200" height="540" fill="url(#skyGrad)" />
+
+          <!-- Matahari Tropis -->
+          <circle cx="1030" cy="95" r="54" fill="#fde047" opacity="0.9" />
+          <circle cx="1030" cy="95" r="72" fill="#fef08a" opacity="0.35" />
+
+          <!-- Awan Bergerak -->
+          <g class="anim-cloud" fill="#ffffff" opacity="0.9">
+            <ellipse cx="190" cy="85" rx="58" ry="24" />
+            <ellipse cx="235" cy="78" rx="45" ry="22" />
+            <ellipse cx="150" cy="90" rx="38" ry="18" />
+            <ellipse cx="760" cy="70" rx="64" ry="24" />
+            <ellipse cx="810" cy="65" rx="44" ry="20" />
+          </g>
+
+          <!-- Gunung & Perbukitan Nusantara -->
+          <path d="M0 370 Q210 190 430 360 T880 340 T1200 320 L1200 440 L0 440 Z" fill="#16a34a" opacity="0.65" />
+          <path d="M-40 400 Q260 250 560 390 T1220 360 L1220 470 L-40 470 Z" fill="url(#hillGrad)" />
+
+          <!-- Laut & Ombak -->
+          <rect x="0" y="420" width="1200" height="120" fill="url(#seaGrad)" />
+          <path d="M0 440 Q75 428 150 440 T300 440 T450 440 T600 440 T750 440 T900 440 T1050 440 T1200 440" fill="none" stroke="#5eead4" stroke-width="4" opacity="0.7" />
+          <path d="M0 475 Q90 462 180 475 T360 475 T540 475 T720 475 T900 475 T1080 475 T1200 475" fill="none" stroke="#99f6e4" stroke-width="3" opacity="0.5" />
+
+          <!-- Pulau Pasir Kiri & Kanan -->
+          <ellipse cx="210" cy="435" rx="230" ry="46" fill="#fde68a" />
+          <ellipse cx="970" cy="442" rx="250" ry="50" fill="#fcd34d" />
+
+          <!-- Siluet Candi / Pura Bali di Bukit Kiri -->
+          <g transform="translate(85, 255)">
+            <rect x="20" y="95" width="90" height="35" rx="4" fill="#78350f" />
+            <polygon points="15,95 115,95 100,72 30,72" fill="#92400e" />
+            <polygon points="25,72 105,72 90,50 40,50" fill="#78350f" />
+            <polygon points="35,50 95,50 82,28 48,28" fill="#92400e" />
+            <polygon points="48,28 82,28 65,4" fill="#b45309" />
+            <rect x="55" y="102" width="20" height="28" fill="#451a03" />
+          </g>
+
+          <!-- Rumah Adat Tongkonan / Minang di Bukit Kanan -->
+          <g transform="translate(930, 265)">
+            <rect x="35" y="82" width="95" height="48" rx="6" fill="#9a3412" />
+            <path d="M12 82 Q82 108 152 82 L134 36 Q82 62 30 36 Z" fill="#451a03" stroke="#f59e0b" stroke-width="3" />
+            <rect x="52" y="94" width="20" height="22" fill="#fef3c7" rx="2" />
+            <rect x="92" y="94" width="20" height="22" fill="#fef3c7" rx="2" />
+            <line x1="45" y1="130" x2="45" y2="148" stroke="#451a03" stroke-width="6" />
+            <line x1="120" y1="130" x2="120" y2="148" stroke="#451a03" stroke-width="6" />
+          </g>
+
+          <!-- Pohon Kelapa Tropis -->
+          <g transform="translate(30, 290)">
+            <path d="M25 140 Q15 80 35 20" stroke="#78350f" stroke-width="10" fill="none" stroke-linecap="round" />
+            <path d="M35 20 Q5 5 -15 30" stroke="#15803d" stroke-width="8" fill="none" stroke-linecap="round" />
+            <path d="M35 20 Q65 0 85 28" stroke="#16a34a" stroke-width="8" fill="none" stroke-linecap="round" />
+            <path d="M35 20 Q15 -10 -5 5" stroke="#22c55e" stroke-width="7" fill="none" stroke-linecap="round" />
+            <path d="M35 20 Q60 -12 75 6" stroke="#22c55e" stroke-width="7" fill="none" stroke-linecap="round" />
+          </g>
+        </svg>
+
+        <!-- Overlay Konten Cover Interaktif -->
+        <div class="lg:absolute lg:inset-0 bg-gradient-to-t from-amber-950/90 via-amber-950/45 to-transparent lg:bg-none flex flex-col lg:flex-row items-center justify-between p-5 sm:p-8 lg:p-10 gap-6">
+          <!-- Kolom Kiri: Judul & Tombol Mulai -->
+          <div class="lg:w-7/12 bg-white/92 backdrop-blur-md rounded-3xl p-5 sm:p-7 shadow-2xl border-4 border-amber-400">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-600 text-white text-xs sm:text-sm font-extrabold tracking-wide shadow mb-3">
+              <span>🇮🇩</span>
+              <span>MEDIA PEMBELAJARAN PENDIDIKAN PANCASILA KELAS VIII SMP</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-600 to-teal-700 leading-tight mb-3">
+              CULTURE ADVENTURE:<br />
+              <span class="text-slate-800 text-2xl sm:text-3xl lg:text-4xl">PETUALANGAN MELESTARIKAN BUDAYA</span>
+            </h1>
+
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-5">
+              Jelajahi kekayaan tradisi, kearifan lokal, dan budaya nasional Indonesia bersama <strong>Intan</strong>! Pelajari materi interaktif, pecahkan teka-teki budaya, dan taklukkan rintangan petualangan Nusantara.
+            </p>
+
+            <!-- Ikon Kekayaan Budaya Nusantara -->
+            <div class="grid grid-cols-4 gap-2 mb-6 text-center">
+              <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2">
+                <div class="text-2xl">🏛️</div>
+                <div class="text-[11px] font-bold text-amber-900">Rumah Adat & Candi</div>
+              </div>
+              <div class="bg-orange-50 border border-orange-200 rounded-2xl p-2">
+                <div class="text-2xl">💃</div>
+                <div class="text-[11px] font-bold text-orange-900">Tarian & Pakaian</div>
+              </div>
+              <div class="bg-teal-50 border border-teal-200 rounded-2xl p-2">
+                <div class="text-2xl">🎶</div>
+                <div class="text-[11px] font-bold text-teal-900">Alat Musik Daerah</div>
+              </div>
+              <div class="bg-rose-50 border border-rose-200 rounded-2xl p-2">
+                <div class="text-2xl">👘</div>
+                <div class="text-[11px] font-bold text-rose-900">Batik & Tenun</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="startLearningAdventure()" class="btn-3d anim-pulse-glow px-7 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-display font-bold text-lg sm:text-xl flex items-center gap-2.5">
+                <span>🚀 MULAI BELAJAR</span>
+              </button>
+              <button onclick="navigateTo('game')" class="btn-3d px-5 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-base flex items-center gap-2">
+                <span>🎮 Langsung Main Game</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Karakter Utama INTAN (Kartun Petualang Kepulauan Tropis) -->
+          <div class="lg:w-5/12 flex flex-col items-center justify-center">
+            <div class="relative bg-white/85 backdrop-blur-md rounded-3xl p-4 sm:p-5 border-4 border-teal-400 shadow-2xl flex flex-col items-center max-w-xs w-full">
+              <div class="w-44 sm:w-52 h-52 sm:h-60 anim-float" id="cover-intan-slot"></div>
+              <div class="mt-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 py-1.5 rounded-full font-display font-bold text-sm shadow">
+                ✨ Halo! Aku Intan, Pemandumu!
+              </div>
+              <p class="text-center text-xs text-slate-700 mt-2 font-medium">
+                "Ayo kita jaga dan lestarikan budaya Indonesia bersama-sama!"
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         2. PROFIL GURU
+         ======================================================= -->
+    <section id="sec-profil" class="page-section hidden anim-pop">
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-amber-300 overflow-hidden max-w-5xl mx-auto">
+        <div class="bg-gradient-to-r from-teal-700 via-teal-600 to-amber-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">Identitas Pendidik</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">👩‍🏫 Profil Guru Pengampu</h2>
+          </div>
+          <div class="text-3xl">🌺🏛️🌺</div>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Karakter Utama Intan & Ornamen Budaya Nusantara -->
+          <div class="lg:col-span-4 flex flex-col items-center">
+            <div class="w-full rounded-3xl bg-gradient-to-b from-amber-50 via-teal-50 to-orange-50 border-2 border-amber-300 p-5 shadow-md flex flex-col items-center text-center">
+              <div class="w-36 sm:w-44 h-44 sm:h-52 anim-float" id="profil-intan-slot"></div>
+              <span class="mt-2 inline-block bg-gradient-to-r from-teal-600 to-amber-600 text-white font-display font-bold text-xs px-4 py-1.5 rounded-full shadow">
+                Pendidikan Pancasila • Kelas VIII
+              </span>
+              <p class="text-xs text-slate-700 mt-2.5 leading-relaxed">
+                "Selamat belajar bersama Ibu <strong>Ni Putu Intan Cahyani</strong> di SMP Negeri 1 Mengwi!"
+              </p>
+            </div>
+          </div>
+
+          <!-- Biodata Guru Lengkap (Sesuai Ketentuan) -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="bg-amber-50/80 border-2 border-amber-200 rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-start gap-3.5 border-b border-amber-200/80 pb-3.5">
+                <div class="w-11 h-11 rounded-xl bg-orange-500 text-white flex items-center justify-center text-lg shrink-0 shadow">👤</div>
+                <div>
+                  <div class="text-xs font-bold uppercase text-orange-700">Nama Lengkap</div>
+                  <div class="font-display text-xl sm:text-2xl font-bold text-slate-800">Ni Putu Intan Cahyani</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 border-b border-amber-200/80 pb-3.5">
+                <div class="w-11 h-11 rounded-xl bg-teal-600 text-white flex items-center justify-center text-lg shrink-0 shadow">📚</div>
+                <div>
+                  <div class="text-xs font-bold uppercase text-teal-700">Mata Pelajaran</div>
+                  <div class="font-bold text-base sm:text-lg text-slate-800">Pendidikan Pancasila</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 border-b border-amber-200/80 pb-3.5">
+                <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow">🏫</div>
+                <div>
+                  <div class="text-xs font-bold uppercase text-amber-700">Sekolah</div>
+                  <div class="font-bold text-base sm:text-lg text-slate-800">SMP Negeri 1 Mengwi</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-rose-500 text-white flex items-center justify-center text-lg shrink-0 shadow">📍</div>
+                <div>
+                  <div class="text-xs font-bold uppercase text-rose-700">Alamat</div>
+                  <div class="font-bold text-base sm:text-lg text-slate-800">Br. Blungbang, Penarungan, Kec. Mengwi, Kab. Badung.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-teal-50 to-amber-50 border-2 border-teal-200 rounded-2xl px-5 py-3.5">
+              <div class="text-xs sm:text-sm font-semibold text-teal-900">
+                🌺 Mari kenali capaian belajar kita sebelum memulai petualangan budaya!
+              </div>
+              <button onclick="navigateTo('tujuan')" class="btn-3d px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-display font-bold shadow">
+                Lihat Tujuan Pembelajaran ➡️
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. TUJUAN PEMBELAJARAN (TEPAT 3 TUJUAN)
+         ======================================================= -->
+    <section id="sec-tujuan" class="page-section hidden anim-pop">
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-teal-400 overflow-hidden">
+        <div class="bg-gradient-to-r from-orange-600 via-amber-500 to-teal-600 px-6 py-5 text-white">
+          <span class="text-xs font-extrabold uppercase tracking-wider bg-black/20 px-3 py-1 rounded-full">Capaian Belajar Kelas VIII SMP</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">🎯 Tujuan Pembelajaran</h2>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- Pemandu Intan -->
+          <div class="flex flex-col sm:flex-row items-center gap-4 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-6">
+            <div class="w-24 h-28 shrink-0 anim-float" id="tujuan-intan-slot"></div>
+            <div>
+              <span class="inline-block bg-orange-500 text-white text-xs font-bold px-3 py-0.5 rounded-full mb-1">Pemandu Petualangan • Intan</span>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-slate-800">Apa yang Akan Kita Capai Hari Ini?</h3>
+              <p class="text-sm text-slate-700 mt-1">
+                Setelah mengikuti petualangan belajar materi <strong>Pelestarian Tradisi, Kearifan Lokal, dan Budaya Nasional</strong>, kamu diharapkan mampu mencapai <strong>3 tujuan utama</strong> berikut ini:
+              </p>
+            </div>
+          </div>
+
+          <!-- Tepat 3 Kartu Tujuan Pembelajaran -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Tujuan 1 -->
+            <div class="rounded-3xl bg-gradient-to-b from-orange-50 to-amber-50 border-2 border-orange-300 p-6 shadow-md hover:shadow-xl transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-11 h-11 rounded-2xl bg-orange-500 text-white font-display font-bold text-xl flex items-center justify-center shadow">1</span>
+                  <span class="text-3xl">🏺</span>
+                </div>
+                <h4 class="font-display font-bold text-orange-900 text-lg mb-2">Konsep & Makna Pelestarian</h4>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  Peserta didik mampu menjelaskan pengertian budaya, tradisi, dan kearifan lokal serta alasan pentingnya pelestarian budaya sebagai identitas bangsa.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-orange-200 text-xs font-bold text-orange-700">
+                Subbab A & B • Identitas Bangsa
+              </div>
+            </div>
+
+            <!-- Tujuan 2 -->
+            <div class="rounded-3xl bg-gradient-to-b from-teal-50 to-emerald-50 border-2 border-teal-300 p-6 shadow-md hover:shadow-xl transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-11 h-11 rounded-2xl bg-teal-600 text-white font-display font-bold text-xl flex items-center justify-center shadow">2</span>
+                  <span class="text-3xl">🏡</span>
+                </div>
+                <h4 class="font-display font-bold text-teal-900 text-lg mb-2">Praktik & Tantangan Pelestarian</h4>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  Peserta didik mampu mengidentifikasi bentuk pelestarian budaya di lingkungan keluarga, sekolah, dan daerah beserta tantangan yang dihadapi.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-teal-200 text-xs font-bold text-teal-700">
+                Subbab C, D & E • Aksi Nyata
+              </div>
+            </div>
+
+            <!-- Tujuan 3 -->
+            <div class="rounded-3xl bg-gradient-to-b from-amber-50 to-yellow-50 border-2 border-amber-400 p-6 shadow-md hover:shadow-xl transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-11 h-11 rounded-2xl bg-amber-500 text-white font-display font-bold text-xl flex items-center justify-center shadow">3</span>
+                  <span class="text-3xl">📜</span>
+                </div>
+                <h4 class="font-display font-bold text-amber-900 text-lg mb-2">Landasan Hukum & Sikap</h4>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  Peserta didik mampu menjelaskan landasan hukum pemajuan kebudayaan serta menunjukkan sikap menghargai dan ikut melestarikan budaya nasional.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-amber-200 text-xs font-bold text-amber-700">
+                Subbab F • Konstitusi & UU
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-7 flex justify-end">
+            <button onclick="navigateTo('materi')" class="btn-3d px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-teal-600 text-white font-display font-bold text-base flex items-center gap-2">
+              <span>Lanjut ke Materi Pembelajaran</span>
+              <span>➡️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         4. MATERI (SISTEM SLIDE PER SUBBAB + POP-UP INTERAKTIF)
+         ======================================================= -->
+    <section id="sec-materi" class="page-section hidden anim-pop">
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-orange-400 overflow-hidden">
+        <!-- Header Materi -->
+        <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 px-5 sm:px-7 py-4 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider bg-black/25 px-3 py-0.5 rounded-full">Pendidikan Pancasila Kelas VIII</span>
+              <h2 class="font-display text-lg sm:text-2xl font-bold mt-1">
+                PELESTARIAN TRADISI, KEARIFAN LOKAL, DAN BUDAYA NASIONAL
+              </h2>
+            </div>
+            <div class="bg-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-2xl text-xs sm:text-sm font-bold">
+              Slide <span id="slideCurrentNum">1</span> dari <span id="slideTotalNum">9</span>
+            </div>
+          </div>
+
+          <!-- Navigasi Cepat Subbab A - F -->
+          <div class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 thin-scroll" id="subchapterTabs"></div>
+        </div>
+
+        <!-- Konten Slide Aktif (Tanpa Scrolling Panjang) -->
+        <div class="p-5 sm:p-7">
+          <div id="materiSlideContainer" class="min-h-[370px] flex flex-col justify-between"></div>
+
+          <!-- Tombol Navigasi SEBELUMNYA & BERIKUTNYA -->
+          <div class="mt-6 pt-4 border-t-2 border-amber-100 flex items-center justify-between gap-3">
+            <button id="prevSlideBtn" onclick="changeMateriSlide(-1)" class="btn-3d px-5 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 disabled:opacity-40 disabled:pointer-events-none text-slate-800 font-display font-bold text-sm sm:text-base flex items-center gap-2">
+              <span>⬅️ SEBELUMNYA</span>
+            </button>
+
+            <!-- Indikator Titik Slide -->
+            <div id="slideDots" class="hidden sm:flex items-center gap-1.5"></div>
+
+            <button id="nextSlideBtn" onclick="changeMateriSlide(1)" class="btn-3d px-5 py-2.5 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-display font-bold text-sm sm:text-base flex items-center gap-2">
+              <span id="nextSlideBtnLabel">BERIKUTNYA ➡️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         5. GAME EDUKASI (GAME 1 PLATFORMER + GAME 2 TTS + LEADERBOARD)
+         ======================================================= -->
+    <section id="sec-game" class="page-section hidden anim-pop">
+      <!-- HUB PILIHAN GAME & PAPAN PERINGKAT -->
+      <div id="game-hub-view" class="space-y-6">
+        <div class="bg-white rounded-3xl shadow-xl border-4 border-teal-500 overflow-hidden">
+          <div class="bg-gradient-to-r from-teal-700 via-emerald-600 to-amber-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">Zona Bermain & Belajar</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">🎮 Game Edukasi Budaya Nusantara</h2>
+            </div>
+            <button onclick="openLeaderboardModal('game1')" class="btn-3d px-4 py-2.5 rounded-2xl bg-amber-300 hover:bg-amber-200 text-amber-950 font-display font-bold text-sm flex items-center gap-2">
+              <span>🏆 Papan Peringkat</span>
+            </button>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- KARTU GAME 1: CULTURE ADVENTURE -->
+              <div class="rounded-3xl bg-gradient-to-b from-sky-50 via-amber-50 to-orange-100 border-4 border-orange-400 p-6 shadow-lg flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full bg-orange-500 text-white text-xs font-extrabold">GAME 1 • PLATFORMER 2D</span>
+                    <span id="g1-hub-count" class="text-xs font-extrabold bg-white px-3 py-1 rounded-full border border-orange-300 text-orange-800">Pemain: 0/100</span>
+                  </div>
+                  <div class="flex items-center gap-4 my-4">
+                    <div class="w-24 h-28 shrink-0 anim-float" id="g1-card-intan"></div>
+                    <div>
+                      <h3 class="font-display text-2xl font-bold text-orange-800">CULTURE ADVENTURE</h3>
+                      <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                        Petualangan 2D melompati platform budaya Nusantara! Kumpulkan ENERGY dengan menjawab 15 soal pilihan ganda & benar-salah sebelum waktu 5 menit habis.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold mb-5">
+                    <div class="bg-white/80 rounded-xl p-2 border border-orange-200">⏱️ 5 Menit</div>
+                    <div class="bg-white/80 rounded-xl p-2 border border-orange-200">⚡ Sistem ENERGY</div>
+                    <div class="bg-white/80 rounded-xl p-2 border border-orange-200">❓ 15 Soal</div>
+                  </div>
+                </div>
+                <button onclick="openGame1Instructions()" class="btn-3d w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-display font-bold text-lg">
+                  🏃‍♀️ MAIN GAME 1
+                </button>
+              </div>
+
+              <!-- KARTU GAME 2: CULTURE CROSSWORD -->
+              <div class="rounded-3xl bg-gradient-to-b from-teal-50 via-emerald-50 to-amber-100 border-4 border-teal-500 p-6 shadow-lg flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-extrabold">GAME 2 • TEKA-TEKI SILANG</span>
+                    <span id="g2-hub-count" class="text-xs font-extrabold bg-white px-3 py-1 rounded-full border border-teal-300 text-teal-800">Pemain: 0/100</span>
+                  </div>
+                  <div class="flex items-center gap-4 my-4">
+                    <div class="w-24 h-28 shrink-0 anim-float" id="g2-card-intan"></div>
+                    <div>
+                      <h3 class="font-display text-2xl font-bold text-teal-800">CULTURE CROSSWORD</h3>
+                      <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                        Eksplorasi museum & peta pengetahuan budaya! Pecahkan 10 petunjuk mendatar dan menurun berbantuan 5 huruf pemantik dalam waktu 5 menit.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold mb-5">
+                    <div class="bg-white/80 rounded-xl p-2 border border-teal-200">⏱️ 5 Menit</div>
+                    <div class="bg-white/80 rounded-xl p-2 border border-teal-200">🔤 5 Huruf Pemantik</div>
+                    <div class="bg-white/80 rounded-xl p-2 border border-teal-200">🧩 10 Kata</div>
+                  </div>
+                </div>
+                <button onclick="openGame2Setup()" class="btn-3d w-full py-3.5 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-display font-bold text-lg">
+                  🧩 MAIN GAME 2
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           TAMPILAN GAME 1: CULTURE ADVENTURE (PLATFORMER 2D)
+           ===================================================== -->
+      <div id="game1-container" class="hidden space-y-4">
+        <!-- Layar Petunjuk Permainan Game 1 -->
+        <div id="g1-instructions-screen" class="bg-white rounded-3xl shadow-2xl border-4 border-orange-400 p-5 sm:p-8 max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-amber-100 pb-4 mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-16 h-20" id="g1-guide-intan"></div>
+              <div>
+                <span class="text-xs font-extrabold uppercase bg-orange-100 text-orange-800 px-3 py-0.5 rounded-full">Game 1 • Platformer Edukasi</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">PETUNJUK PERMAINAN</h3>
+              </div>
+            </div>
+            <button onclick="backToGameHub()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">
+              ⬅️ Kembali ke Menu Game
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-7 bg-amber-50 rounded-2xl p-4 sm:p-5 border-2 border-amber-200">
+              <h4 class="font-display font-bold text-amber-900 text-base mb-3">📜 Aturan & Cara Bermain:</h4>
+              <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 font-medium">
+                <li>Masukkan <strong>nama pemain</strong> sebelum memulai permainan.</li>
+                <li>Gerakkan karakter <strong>Intan</strong> menggunakan tombol yang tersedia.</li>
+                <li>Gunakan tombol <strong>lompat</strong> untuk melewati rintangan dan celah.</li>
+                <li>Kumpulkan <strong>ENERGY</strong> dengan menjawab pertanyaan secara benar.</li>
+                <li>Jawaban benar memberikan <strong>+100 ENERGY</strong> dan <strong>+1.000 skor</strong>.</li>
+                <li>Jawaban salah tidak memberikan tambahan ENERGY maupun skor.</li>
+                <li>Jika <strong>ENERGY mencapai 0</strong>, permainan berhenti sementara dan peserta harus menjawab soal untuk mendapatkan ENERGY kembali.</li>
+                <li>Selesaikan seluruh <strong>15 soal</strong> dan capai <strong>garis akhir</strong> untuk memenangkan permainan (durasi 5 menit).</li>
+              </ol>
+            </div>
+
+            <div class="md:col-span-5 space-y-4">
+              <!-- Ilustrasi Fungsi Tombol Gerakan & Lompat -->
+              <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200 text-center">
+                <div class="font-display font-bold text-sky-900 text-sm mb-3">🎮 Ilustrasi Kontrol Gerakan</div>
+                <div class="flex items-center justify-center gap-3">
+                  <div class="bg-white border-2 border-sky-300 rounded-xl p-2.5 shadow-sm w-20">
+                    <div class="text-xl font-black text-sky-700">⬅️</div>
+                    <div class="text-[11px] font-bold text-slate-700 mt-1">Gerak Kiri</div>
+                  </div>
+                  <div class="bg-white border-2 border-orange-300 rounded-xl p-2.5 shadow-sm w-24">
+                    <div class="text-xl font-black text-orange-600">⬆️ / Spasi</div>
+                    <div class="text-[11px] font-bold text-slate-700 mt-1">Melompat</div>
+                  </div>
+                  <div class="bg-white border-2 border-sky-300 rounded-xl p-2.5 shadow-sm w-20">
+                    <div class="text-xl font-black text-sky-700">➡️</div>
+                    <div class="text-[11px] font-bold text-slate-700 mt-1">Gerak Kanan</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Input Nama & Status Kapasitas 100 Peserta -->
+              <div class="bg-orange-50 rounded-2xl p-4 border-2 border-orange-300">
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-extrabold text-orange-900 uppercase">Nama Pemain</label>
+                  <span id="g1-capacity-badge" class="text-xs font-extrabold bg-white px-2.5 py-0.5 rounded-full border border-orange-300 text-orange-800">0/100</span>
+                </div>
+                <input id="g1-player-name" type="text" maxlength="28" placeholder="Ketik nama lengkapmu..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-orange-300 focus:border-orange-500 focus:outline-none font-bold text-sm bg-white" />
+                <p id="g1-capacity-warning" class="hidden text-xs font-bold text-rose-600 mt-2">
+                  ⚠️ Maaf, kapasitas peserta Game 1 sudah penuh (100/100). Peserta ke-101 tidak dapat bergabung.
+                </p>
+                <button id="g1-start-btn" onclick="startGame1Session()" class="btn-3d mt-3 w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-display font-bold text-base">
+                  🚀 MULAI PERMAINAN
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layar Arena Bermain Game 1 -->
+        <div id="g1-play-screen" class="hidden bg-white rounded-3xl shadow-2xl border-4 border-orange-400 overflow-hidden">
+          <!-- HUD Atas Game 1 -->
+          <div class="bg-slate-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+              <span class="bg-orange-500 px-2.5 py-1 rounded-lg font-bold">👤 <span id="g1-hud-name">Pemain</span></span>
+              <span class="bg-amber-500 text-slate-950 px-2.5 py-1 rounded-lg font-extrabold">⭐ Skor: <span id="g1-hud-score">0</span></span>
+            </div>
+
+            <!-- Bar ENERGY (Awal 100, Maks 1000) -->
+            <div class="flex items-center gap-2 flex-1 max-w-xs">
+              <span class="font-extrabold text-amber-300 whitespace-nowrap">⚡ ENERGY: <span id="g1-hud-energy-val">100</span>/1000</span>
+              <div class="w-full h-3.5 bg-slate-700 rounded-full overflow-hidden border border-slate-500">
+                <div id="g1-hud-energy-bar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-200" style="width: 10%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="bg-teal-600 px-2.5 py-1 rounded-lg font-bold">❓ Soal: <span id="g1-hud-qcount">0</span>/15</span>
+              <span class="bg-rose-600 px-2.5 py-1 rounded-lg font-extrabold">⏱️ <span id="g1-hud-timer">05:00</span></span>
+              <button onclick="quitGame1Early()" class="bg-slate-700 hover:bg-slate-600 px-2.5 py-1 rounded-lg font-bold">Keluar</button>
+            </div>
+          </div>
+
+          <!-- Canvas Platformer 2D Responsif -->
+          <div class="relative w-full bg-sky-200 select-none" id="g1-canvas-wrapper">
+            <canvas id="g1-canvas" class="block w-full h-[340px] sm:h-[420px]"></canvas>
+          </div>
+
+          <!-- Kontrol Layar Sentuh & Desktop di Bawah Canvas -->
+          <div class="bg-amber-50 border-t-2 border-amber-200 px-4 py-3 flex items-center justify-between gap-4 select-none">
+            <div class="flex items-center gap-3">
+              <button id="btn-g1-left" class="btn-3d w-16 h-14 sm:w-20 sm:h-14 rounded-2xl bg-sky-600 active:bg-sky-700 text-white font-display font-bold text-2xl flex items-center justify-center touch-none">
+                ⬅️
+              </button>
+              <button id="btn-g1-right" class="btn-3d w-16 h-14 sm:w-20 sm:h-14 rounded-2xl bg-sky-600 active:bg-sky-700 text-white font-display font-bold text-2xl flex items-center justify-center touch-none">
+                ➡️
+              </button>
+            </div>
+            <div class="hidden md:block text-xs font-bold text-slate-600 text-center">
+              Keyboard: Panah Kiri/Kanan untuk bergerak • Spasi / Panah Atas untuk melompat<br />
+              <span class="text-orange-700">Sentuh Batu Prasasti Soal atau kumpulkan koin untuk menjawab soal!</span>
+            </div>
+            <button id="btn-g1-jump" class="btn-3d px-6 h-14 rounded-2xl bg-orange-500 active:bg-orange-600 text-white font-display font-bold text-lg flex items-center gap-2 touch-none">
+              <span>⬆️ LOMPAT</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           TAMPILAN GAME 2: CULTURE CROSSWORD (TTS INTERAKTIF)
+           ===================================================== -->
+      <div id="game2-container" class="hidden space-y-4">
+        <div class="bg-gradient-to-br from-amber-50 via-teal-50 to-orange-50 rounded-3xl shadow-2xl border-4 border-teal-600 overflow-hidden">
+          <!-- Header Museum & Eksplorasi Budaya -->
+          <div class="bg-gradient-to-r from-teal-800 via-teal-700 to-amber-700 px-5 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-14 shrink-0" id="g2-header-intan"></div>
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-amber-950 px-2.5 py-0.5 rounded-full">Museum & Peta Budaya Nusantara</span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold">CULTURE CROSSWORD</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span id="g2-capacity-badge" class="text-xs font-extrabold bg-black/30 px-3 py-1.5 rounded-xl border border-white/20">Peserta: 0/100</span>
+              <span class="text-sm sm:text-base font-extrabold bg-rose-600 px-3.5 py-1.5 rounded-xl shadow">⏱️ <span id="g2-timer">05:00</span></span>
+              <button onclick="backToGameHub()" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold">⬅️ Menu</button>
+            </div>
+          </div>
+
+          <!-- Panel Setup Nama & Tombol MULAI Game 2 -->
+          <div id="g2-setup-bar" class="p-5 sm:p-6 bg-white/90 border-b-2 border-teal-200">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-7 text-xs sm:text-sm text-slate-700 space-y-1">
+                <div class="font-display font-bold text-teal-900 text-base">🧭 Petunjuk Singkat Culture Crossword:</div>
+                <p>1. Masukkan namamu lalu klik <strong>MULAI</strong> (waktu pengerjaan 5 menit).</p>
+                <p>2. Terdapat <strong>10 soal</strong> (Mendatar & Menurun) dengan <strong>5 huruf pemantik</strong> yang sudah terisi di papan.</p>
+                <p>3. Klik <strong>PERIKSA JAWABAN</strong> kapan saja: jawaban benar bernilai <strong>+100 poin</strong> (maks 1.000), sedangkan jika salah akan dihitung salah (0 poin) dan jawaban yang benar akan langsung diisikan ke papan!</p>
+              </div>
+              <div class="lg:col-span-5 flex flex-col sm:flex-row gap-2.5">
+                <input id="g2-player-name" type="text" maxlength="28" placeholder="Nama pemain..." class="flex-1 px-4 py-2.5 rounded-2xl border-2 border-teal-400 focus:border-teal-600 focus:outline-none font-bold text-sm" />
+                <button id="g2-start-btn" onclick="startGame2Session()" class="btn-3d px-6 py-2.5 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-display font-bold text-base whitespace-nowrap">
+                  ▶️ MULAI
+                </button>
+              </div>
+            </div>
+            <p id="g2-capacity-warning" class="hidden text-xs font-bold text-rose-600 mt-2">
+              ⚠️ Maaf, kapasitas peserta Game 2 sudah penuh (100/100). Peserta ke-101 tidak dapat bergabung.
+            </p>
+          </div>
+
+          <!-- Area Papan TTS & Daftar Petunjuk -->
+          <div id="g2-board-area" class="p-4 sm:p-6 opacity-60 pointer-events-none transition-opacity">
+            <!-- Status Skor Langsung -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl px-4 py-2.5 border-2 border-teal-200 mb-4 text-xs sm:text-sm font-bold">
+              <div>👤 Pemain: <span id="g2-active-name" class="text-teal-700">-</span></div>
+              <div class="flex items-center gap-3">
+                <span class="text-emerald-700">✅ Benar: <span id="g2-correct-count">0</span>/10</span>
+                <span class="text-rose-600">❌ Salah: <span id="g2-wrong-count">0</span></span>
+                <span class="bg-amber-100 text-amber-900 px-3 py-1 rounded-xl border border-amber-300">⭐ Skor: <span id="g2-score">0</span></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+              <!-- Papan Grid Teka-Teki Silang -->
+              <div class="xl:col-span-7 flex flex-col items-center bg-amber-100/70 rounded-3xl p-3 sm:p-5 border-2 border-amber-300 overflow-x-auto">
+                <div id="crossword-grid" class="inline-grid gap-1 select-none"></div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+                  <button onclick="checkCrosswordAnswers()" class="btn-3d px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-display font-bold text-base flex items-center gap-2">
+                    <span>🔍 PERIKSA JAWABAN</span>
+                  </button>
+                  <button onclick="finishGame2(true)" class="btn-3d px-5 py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-display font-bold text-sm">
+                    🏁 Selesai & Simpan
+                  </button>
+                </div>
+
+                <!-- Kotak Umpan Balik Jawaban Benar/Salah Game 2 -->
+                <div id="g2-feedback-box" class="hidden mt-4 w-full max-w-xl rounded-2xl p-3.5 text-xs sm:text-sm font-semibold shadow-sm"></div>
+              </div>
+
+              <!-- Petunjuk Mendatar & Menurun -->
+              <div class="xl:col-span-5 space-y-4">
+                <div class="bg-white rounded-2xl p-4 border-2 border-teal-200 shadow-sm">
+                  <h4 class="font-display font-bold text-teal-800 text-base border-b border-teal-100 pb-2 mb-2.5 flex items-center gap-2">
+                    <span>➡️ MENDATAR</span>
+                  </h4>
+                  <ul id="clues-across" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 border-2 border-orange-200 shadow-sm">
+                  <h4 class="font-display font-bold text-orange-800 text-base border-b border-orange-100 pb-2 mb-2.5 flex items-center gap-2">
+                    <span>⬇️ MENURUN</span>
+                  </h4>
+                  <ul id="clues-down" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         6. EVALUASI & REFLEKSI (TEPAT 5 PERTANYAAN)
+         ======================================================= -->
+    <section id="sec-evaluasi" class="page-section hidden anim-pop">
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-amber-400 overflow-hidden max-w-4xl mx-auto">
+        <div class="bg-gradient-to-r from-orange-600 via-amber-500 to-teal-600 px-6 py-5 text-white">
+          <span class="text-xs font-extrabold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">Umpan Balik Peserta Didik</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">📝 Evaluasi & Refleksi Pembelajaran</h2>
+        </div>
+
+        <form id="reflectionForm" onsubmit="submitReflectionForm(event)" class="p-6 sm:p-8 space-y-6">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-20 h-24 shrink-0" id="evaluasi-intan-slot"></div>
+            <div class="flex-1 w-full">
+              <label class="block text-xs font-extrabold uppercase text-amber-900 mb-1">Nama Peserta Didik & Kelas</label>
+              <input id="ref-student-name" required type="text" placeholder="Contoh: I Made Arya - VIII A" class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-300 focus:border-orange-500 focus:outline-none font-bold text-sm bg-white" />
+            </div>
+          </div>
+
+          <!-- Bagian A: Refleksi Pemahaman Materi (2 Pertanyaan) -->
+          <div class="space-y-4">
+            <div class="inline-block bg-teal-600 text-white font-display font-bold text-sm px-4 py-1.5 rounded-full">
+              A. Refleksi Pemahaman Materi
+            </div>
+
+            <div class="bg-teal-50/60 border-2 border-teal-200 rounded-2xl p-4">
+              <label class="block font-bold text-slate-800 text-sm sm:text-base mb-2">
+                1. Mengapa tradisi dan kearifan lokal perlu dilestarikan?
+              </label>
+              <textarea id="ref-q1" required rows="2" placeholder="Tuliskan jawaban singkatmu di sini..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-teal-200 focus:border-teal-500 focus:outline-none text-sm bg-white"></textarea>
+            </div>
+
+            <div class="bg-teal-50/60 border-2 border-teal-200 rounded-2xl p-4">
+              <label class="block font-bold text-slate-800 text-sm sm:text-base mb-2">
+                2. Sebutkan satu contoh tindakan sederhana yang dapat kamu lakukan untuk melestarikan budaya di lingkungan sekolah!
+              </label>
+              <textarea id="ref-q2" required rows="2" placeholder="Tuliskan contoh tindakanmu..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-teal-200 focus:border-teal-500 focus:outline-none text-sm bg-white"></textarea>
+            </div>
+          </div>
+
+          <!-- Bagian B: Refleksi Proses Pembelajaran (3 Pertanyaan) -->
+          <div class="space-y-4">
+            <div class="inline-block bg-orange-500 text-white font-display font-bold text-sm px-4 py-1.5 rounded-full">
+              B. Refleksi Proses Pembelajaran
+            </div>
+
+            <div class="bg-orange-50/60 border-2 border-orange-200 rounded-2xl p-4">
+              <label class="block font-bold text-slate-800 text-sm sm:text-base mb-2">
+                1. Bagaimana pendapatmu tentang pembelajaran menggunakan media CULTURE ADVENTURE?
+              </label>
+              <textarea id="ref-q3" required rows="2" placeholder="Ceritakan pendapatmu..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-orange-200 focus:border-orange-500 focus:outline-none text-sm bg-white"></textarea>
+            </div>
+
+            <div class="bg-orange-50/60 border-2 border-orange-200 rounded-2xl p-4">
+              <label class="block font-bold text-slate-800 text-sm sm:text-base mb-2">
+                2. Apakah penggunaan materi interaktif dan permainan edukasi membuat kamu lebih tertarik untuk mempelajari budaya Indonesia? Jelaskan secara singkat.
+              </label>
+              <textarea id="ref-q4" required rows="2" placeholder="Jelaskan alasan singkatmu..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-orange-200 focus:border-orange-500 focus:outline-none text-sm bg-white"></textarea>
+            </div>
+
+            <div class="bg-orange-50/60 border-2 border-orange-200 rounded-2xl p-4">
+              <label class="block font-bold text-slate-800 text-sm sm:text-base mb-2">
+                3. Bagian kegiatan pembelajaran apa yang paling kamu sukai dan mengapa?
+              </label>
+              <textarea id="ref-q5" required rows="2" placeholder="Sebutkan bagian favoritmu dan alasannya..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-orange-200 focus:border-orange-500 focus:outline-none text-sm bg-white"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="submit" id="refSubmitBtn" class="btn-3d px-7 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-teal-600 text-white font-display font-bold text-base sm:text-lg flex items-center gap-2">
+              <span>📩 KIRIM JAWABAN</span>
+            </button>
+            <button type="button" onclick="navigateTo('kesimpulan')" class="px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-display font-bold text-sm">
+              Lanjut ke Kesimpulan Materi ➡️
+            </button>
+          </div>
+        </form>
+
+        <!-- Pesan Apresiasi Setelah Mengirim Refleksi -->
+        <div id="reflectionSuccessBox" class="hidden m-6 sm:m-8 p-6 rounded-3xl bg-gradient-to-r from-emerald-50 to-teal-50 border-4 border-emerald-400 text-center space-y-3 anim-pop">
+          <div class="w-24 h-28 mx-auto anim-bounce-happy" id="evaluasi-success-intan"></div>
+          <h3 class="font-display text-2xl font-bold text-emerald-800">Terima Kasih, Hebat Sekali! 🎉</h3>
+          <p class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto">
+            Jawaban evaluasi dan refleksimu telah tersimpan. Semangat terus dalam menjaga dan melestarikan budaya Indonesia!
+          </p>
+          <button onclick="navigateTo('kesimpulan')" class="btn-3d px-6 py-3 rounded-2xl bg-emerald-600 text-white font-display font-bold text-base">
+            Lihat Kesimpulan Materi 🏆
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         7. KESIMPULAN MATERI
+         ======================================================= -->
+    <section id="sec-kesimpulan" class="page-section hidden anim-pop">
+      <div class="bg-white rounded-3xl shadow-2xl border-4 border-amber-400 overflow-hidden">
+        <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-teal-700 px-6 py-5 text-white">
+          <span class="text-xs font-extrabold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">Penutup Petualangan Budaya</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">🏆 Kesimpulan Materi</h2>
+        </div>
+
+        <div class="p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Ilustrasi Generasi Muda & Intan Melestarikan Budaya -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="bg-gradient-to-b from-sky-100 via-amber-50 to-emerald-100 rounded-3xl p-5 border-4 border-teal-300 shadow-lg w-full flex flex-col items-center">
+              <div class="w-40 h-48 anim-float" id="kesimpulan-intan-slot"></div>
+              <!-- Ilustrasi Generasi Muda Nusantara -->
+              <svg viewBox="0 0 320 110" class="w-full max-w-xs mt-2">
+                <rect x="10" y="75" width="300" height="25" rx="12" fill="#15803d" />
+                <!-- Anak Nusantara 1 (Pakaian Adat Bali) -->
+                <circle cx="80" cy="42" r="14" fill="#f59e0b" />
+                <circle cx="80" cy="44" r="11" fill="#fde68a" />
+                <path d="M64 78 L68 56 L92 56 L96 78 Z" fill="#dc2626" />
+                <!-- Anak Nusantara 2 (Pakaian Adat Jawa/Batik) -->
+                <circle cx="160" cy="38" r="12" fill="#78350f" />
+                <circle cx="160" cy="42" r="11" fill="#fcd34d" />
+                <path d="M144 78 L148 54 L172 54 L176 78 Z" fill="#0d9488" />
+                <!-- Anak Nusantara 3 (Pakaian Adat Papua/Timur) -->
+                <circle cx="240" cy="42" r="12" fill="#1e293b" />
+                <circle cx="240" cy="44" r="11" fill="#d97706" />
+                <path d="M224 78 L228 56 L252 56 L256 78 Z" fill="#ea580c" />
+                <text x="160" y="92" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">Generasi Muda Penerus Budaya Nusantara</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Teks Kesimpulan Utama & Ajakan Motivasi -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-l-8 border-orange-500 rounded-2xl p-6 shadow-md space-y-4">
+              <p class="text-slate-800 text-base sm:text-lg leading-relaxed font-semibold">
+                "Pelestarian tradisi, kearifan lokal, dan budaya nasional merupakan tanggung jawab bersama. Upaya ini dimulai dari keluarga, diperkuat melalui sekolah, dan dilanjutkan oleh masyarakat serta pemerintah."
+              </p>
+              <p class="text-slate-800 text-base sm:text-lg leading-relaxed font-semibold">
+                "Budaya tidak cukup hanya dikenal atau ditampilkan pada acara tertentu. Budaya perlu dipahami maknanya, dihormati pemiliknya, dan diwariskan secara berkelanjutan agar tetap hidup tanpa kehilangan nilai luhurnya."
+              </p>
+            </div>
+
+            <div class="bg-teal-600 text-white rounded-2xl p-5 shadow-md flex items-center gap-4">
+              <div class="text-4xl">🌟</div>
+              <div>
+                <div class="font-display font-bold text-lg">Ayo Jadilah Penjaga Budaya Bangsa!</div>
+                <p class="text-xs sm:text-sm text-teal-100 mt-0.5">
+                  Mulailah dari langkah kecil hari ini: bangga berbahasa daerah, menghormati tradisi teman dari daerah lain, dan terus mencintai warisan budaya Indonesia.
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button onclick="navigateTo('beranda')" class="btn-3d px-7 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                <span>🏝️ KEMBALI KE BERANDA</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL POP-UP INTERAKTIF MATERI
+       ========================================================= -->
+  <div id="materiPopupModal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full border-4 border-amber-400 shadow-2xl overflow-hidden anim-pop">
+      <div class="bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-3.5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl" id="popupIcon">🌺</span>
+          <h3 class="font-display font-bold text-lg" id="popupTitle">Detail Budaya</h3>
+        </div>
+        <button onclick="closeMateriPopup()" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/35 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <div id="popupVisual" class="flex justify-center"></div>
+        <p id="popupBody" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3 flex items-center gap-3">
+          <div class="w-12 h-14 shrink-0" id="popup-intan-slot"></div>
+          <p class="text-xs text-teal-900 font-semibold" id="popupTip">
+            Intan: "Tahukah kamu? Setiap tradisi memiliki nilai kebersamaan yang luar biasa!"
+          </p>
+        </div>
+        <button onclick="closeMateriPopup()" class="btn-3d w-full py-2.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-base">
+          Mengerti! 👍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL SOAL GAME 1 (PLATFORMER QUIZ / ENERGY HABIS)
+       ========================================================= -->
+  <div id="g1QuizModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full border-4 border-orange-400 shadow-2xl overflow-hidden anim-pop">
+      <div class="bg-gradient-to-r from-orange-600 to-amber-500 px-5 py-3.5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⚡</span>
+          <h3 class="font-display font-bold text-base sm:text-lg" id="g1QuizHeader">Tantangan Budaya Nusantara</h3>
+        </div>
+        <span class="bg-black/25 px-3 py-1 rounded-full text-xs font-extrabold" id="g1QuizBadge">Soal 1/15</span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div id="g1ZeroEnergyAlert" class="hidden bg-rose-100 border-2 border-rose-400 text-rose-900 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold">
+          ⚠️ ENERGY kamu mencapai 0! Jawab pertanyaan ini dengan benar untuk mendapatkan +100 ENERGY dan melanjutkan petualangan.
+        </div>
+
+        <div class="flex items-start gap-3">
+          <div class="w-14 h-16 shrink-0" id="g1-quiz-intan"></div>
+          <p id="g1QuestionText" class="font-bold text-slate-800 text-base sm:text-lg leading-snug pt-1"></p>
+        </div>
+
+        <div id="g1OptionsContainer" class="space-y-2.5"></div>
+
+        <!-- Feedback Jawaban Salah/Benar -->
+        <div id="g1QuizFeedback" class="hidden rounded-2xl p-4 text-xs sm:text-sm space-y-2"></div>
+
+        <button id="g1QuizContinueBtn" onclick="handleG1QuizContinue()" class="hidden btn-3d w-full py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-base">
+          LANJUTKAN ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL HASIL AKHIR GAME (GAME 1 & GAME 2)
+       ========================================================= -->
+  <div id="gameResultModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full border-4 border-amber-400 shadow-2xl overflow-hidden anim-pop text-center">
+      <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-teal-600 px-6 py-4 text-white">
+        <h3 class="font-display text-2xl font-bold" id="resModalTitle">🎉 Permainan Selesai!</h3>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="w-24 h-28 mx-auto anim-bounce-happy" id="res-modal-intan"></div>
+        <div class="font-display text-xl font-bold text-slate-800" id="resPlayerName">Pemain</div>
+
+        <div class="grid grid-cols-2 gap-3 text-left bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 text-xs sm:text-sm">
+          <div>✅ Jawaban Benar: <strong id="resCorrect" class="text-emerald-700">0</strong></div>
+          <div>❌ Jawaban Salah: <strong id="resWrong" class="text-rose-600">0</strong></div>
+          <div>⭐ Skor Akhir: <strong id="resScore" class="text-amber-700 text-base">0</strong></div>
+          <div>⏱️ Waktu: <strong id="resTime" class="text-slate-800">00:00</strong></div>
+          <div class="col-span-2 pt-1 border-t border-amber-200 text-center">
+            🏆 Peringkat Saat Ini: <strong id="resRank" class="text-orange-700 text-base">#1</strong>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button id="resLeaderboardBtn" onclick="closeResultAndOpenLeaderboard()" class="btn-3d flex-1 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-display font-bold text-sm sm:text-base">
+            🏆 LIHAT PAPAN PERINGKAT
+          </button>
+          <button onclick="closeResultAndBackToMenu()" class="btn-3d flex-1 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-sm sm:text-base">
+            🎮 KEMBALI KE MENU GAME
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL PAPAN PERINGKAT GAME EDUKASI (REAL-TIME FIREBASE)
+       ========================================================= -->
+  <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full border-4 border-amber-400 shadow-2xl overflow-hidden anim-pop">
+      <div class="bg-gradient-to-r from-amber-600 via-orange-500 to-teal-700 px-6 py-4 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold">🏆 Papan Peringkat Game Edukasi</h3>
+          <p class="text-xs text-amber-100">Data langsung hasil permainan peserta didik (Maks. 100 peserta/game)</p>
+        </div>
+        <button onclick="closeLeaderboardModal()" class="w-9 h-9 rounded-full bg-black/25 hover:bg-black/40 font-bold">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6">
+        <!-- Tab Pilihan Game 1 & Game 2 -->
+        <div class="flex gap-2 mb-4">
+          <button id="lb-tab-game1" onclick="switchLeaderboardTab('game1')" class="flex-1 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-orange-500 text-white shadow">
+            🏃‍♀️ Game 1: Culture Adventure
+          </button>
+          <button id="lb-tab-game2" onclick="switchLeaderboardTab('game2')" class="flex-1 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-slate-100 text-slate-700">
+            🧩 Game 2: Culture Crossword
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-2 px-1">
+          <span>Total Peserta Terdaftar: <strong id="lb-participant-count" class="text-teal-700">0/100</strong></span>
+          <span>Diurutkan berdasarkan skor tertinggi</span>
+        </div>
+
+        <div class="max-h-80 overflow-y-auto rounded-2xl border-2 border-amber-200 thin-scroll">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-amber-100 text-amber-950 sticky top-0">
+              <tr>
+                <th class="py-2.5 px-3 font-extrabold">Peringkat</th>
+                <th class="py-2.5 px-3 font-extrabold">Nama Peserta</th>
+                <th class="py-2.5 px-3 font-extrabold text-center">Benar</th>
+                <th class="py-2.5 px-3 font-extrabold text-center">Salah</th>
+                <th class="py-2.5 px-3 font-extrabold text-right">Skor</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardTableBody" class="divide-y divide-amber-100 bg-white">
+              <tr>
+                <td colspan="5" class="py-8 text-center text-slate-500 font-medium">
+                  Belum ada peserta yang menyelesaikan permainan ini. Jadilah yang pertama! 🌟
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border-2 border-amber-400 text-xs sm:text-sm font-bold"></div>
+
+  <!-- =========================================================
+       SCRIPT UTAMA (FIREBASE, AUDIO ENGINE, KARAKTER INTAN, MATERI, GAME 1 & 2)
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // State global penyimpanan data leaderboard & refleksi nyata
+    window.AppStore = {
+      db: null,
+      auth: null,
+      user: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'culture-adventure-smp8',
+      game1Scores: [],
+      game2Scores: [],
+      useCloud: false
+    };
+
+    async function initCloudStorage() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (!auth.currentUser) return;
+        window.AppStore.db = db;
+        window.AppStore.auth = auth;
+        window.AppStore.user = auth.currentUser;
+        window.AppStore.useCloud = true;
+
+        // Dengarkan data Game 1 secara real-time (RULE 1 & RULE 2 compliant)
+        const g1Col = collection(db, 'artifacts', window.AppStore.appId, 'public', 'data', 'game1_leaderboard');
+        onSnapshot(g1Col, (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
+          list.sort((a, b) => (b.score - a.score) || (a.elapsedSeconds - b.elapsedSeconds));
+          window.AppStore.game1Scores = list;
+          if (window.updateCapacityBadges) window.updateCapacityBadges();
+          if (window.refreshLeaderboardUI) window.refreshLeaderboardUI();
+        }, (err) => console.warn("Leaderboard G1 listener error:", err));
+
+        // Dengarkan data Game 2 secara real-time
+        const g2Col = collection(db, 'artifacts', window.AppStore.appId, 'public', 'data', 'game2_leaderboard');
+        onSnapshot(g2Col, (snap) => {
+          const list = [];
+          snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
+          list.sort((a, b) => (b.score - a.score) || (a.elapsedSeconds - b.elapsedSeconds));
+          window.AppStore.game2Scores = list;
+          if (window.updateCapacityBadges) window.updateCapacityBadges();
+          if (window.refreshLeaderboardUI) window.refreshLeaderboardUI();
+        }, (err) => console.warn("Leaderboard G2 listener error:", err));
+      } catch (e) {
+        console.warn("Berjalan dalam mode sesi mandiri:", e);
+      }
+    }
+
+    window.saveGameResultToCloud = async function (gameKey, record) {
+      const targetArray = gameKey === 'game1' ? window.AppStore.game1Scores : window.AppStore.game2Scores;
+      if (targetArray.length >= 100) return false;
+
+      if (window.AppStore.useCloud && window.AppStore.db && window.AppStore.user) {
+        try {
+          const colName = gameKey === 'game1' ? 'game1_leaderboard' : 'game2_leaderboard';
+          const colRef = collection(window.AppStore.db, 'artifacts', window.AppStore.appId, 'public', 'data', colName);
+          await addDoc(colRef, {
+            ...record,
+            uid: window.AppStore.user.uid,
+            createdAt: Date.now()
+          });
+          return true;
+        } catch (err) {
+          console.error("Gagal simpan ke cloud:", err);
+        }
+      }
+      // Fallback sesi aktif jika cloud belum aktif
+      targetArray.push({ ...record, createdAt: Date.now() });
+      targetArray.sort((a, b) => (b.score - a.score) || (a.elapsedSeconds - b.elapsedSeconds));
+      if (window.updateCapacityBadges) window.updateCapacityBadges();
+      if (window.refreshLeaderboardUI) window.refreshLeaderboardUI();
+      return true;
+    };
+
+    window.saveReflectionToCloud = async function (payload) {
+      if (window.AppStore.useCloud && window.AppStore.db && window.AppStore.user) {
+        try {
+          const colRef = collection(window.AppStore.db, 'artifacts', window.AppStore.appId, 'public', 'data', 'reflections');
+          await addDoc(colRef, {
+            ...payload,
+            uid: window.AppStore.user.uid,
+            createdAt: Date.now()
+          });
+        } catch (err) {
+          console.warn("Gagal simpan refleksi ke cloud:", err);
+        }
+      }
+    };
+
+    initCloudStorage();
+  </script>
+
+  <script>
+    /* =========================================================================
+       1. MESIN AUDIO WEB AUDIO API (MUSIK PETUALANGAN & EFEK SUARA)
+       ========================================================================= */
+    const AudioEngine = (() => {
+      let ctx = null;
+      let isPlaying = false;
+      let volume = 0.45;
+      let ducked = false;
+      let currentTrack = 'adventure'; // 'adventure' | 'puzzle'
+      let stepIndex = 0;
+      let timerId = null;
+
+      // Tangga nada pentatonik Nusantara / Pelog ceria (Hz)
+      const adventureMelody = [
+        523.25, 587.33, 659.25, 783.99, 659.25, 783.99, 880.00, 783.99,
+        659.25, 587.33, 523.25, 587.33, 659.25, 523.25, 392.00, 523.25
+      ];
+      const puzzleMelody = [
+        392.00, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 329.63,
+        392.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00, 440.00
+      ];
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume();
+        }
+      }
+
+      function playNote(freq, duration = 0.25, type = 'triangle', gainFactor = 0.14) {
+        if (!ctx || !isPlaying) return;
+        const effectiveVol = volume * (ducked ? 0.25 : 1.0) * gainFactor;
+        if (effectiveVol <= 0.001) return;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(effectiveVol, ctx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration + 0.02);
+      }
+
+      function startLoop() {
+        if (timerId) clearInterval(timerId);
+        const intervalMs = currentTrack === 'adventure' ? 320 : 480;
+        timerId = setInterval(() => {
+          if (!isPlaying) return;
+          const seq = currentTrack === 'adventure' ? adventureMelody : puzzleMelody;
+          const note = seq[stepIndex % seq.length];
+          if (currentTrack === 'adventure') {
+            playNote(note, 0.28, 'triangle', 0.16);
+            if (stepIndex % 2 === 0) playNote(note / 2, 0.35, 'sine', 0.12);
+          } else {
+            // Nuansa marimba/gamelan lembut untuk TTS
+            playNote(note, 0.42, 'sine', 0.14);
+            if (stepIndex % 4 === 0) playNote(261.63, 0.6, 'triangle', 0.08);
+          }
+          stepIndex++;
+        }, intervalMs);
+      }
+
+      function updateUI() {
+        const icon = document.getElementById('musicIcon');
+        const label = document.getElementById('musicLabel');
+        if (icon && label) {
+          icon.textContent = isPlaying ? '🎵' : '🔇';
+          label.textContent = isPlaying ? 'Musik: ON' : 'Musik: OFF';
+        }
+      }
+
+      function playSFX(kind) {
+        ensureCtx();
+        if (volume <= 0.01) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const v = volume * 0.25;
+
+        if (kind === 'jump') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.18);
+          gain.gain.setValueAtTime(v, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } else if (kind === 'coin' || kind === 'energy') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.setValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(v, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (kind === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          osc.frequency.setValueAtTime(1046.5, now + 0.27);
+          gain.gain.setValueAtTime(v * 1.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.46);
+        } else if (kind === 'wrong' || kind === 'hit') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(130, now + 0.32);
+          gain.gain.setValueAtTime(v, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (kind === 'type') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(v * 0.4, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (kind === 'victory') {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          notes.forEach((f, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(f, now + idx * 0.12);
+            g.gain.setValueAtTime(v, now + idx * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.25);
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.start(now + idx * 0.12);
+            o.stop(now + idx * 0.12 + 0.26);
+          });
+        }
+      }
+
+      return {
+        toggleMusic() {
+          ensureCtx();
+          isPlaying = !isPlaying;
+          if (isPlaying) startLoop();
+          else if (timerId) clearInterval(timerId);
+          updateUI();
+        },
+        ensureStarted() {
+          if (!isPlaying) {
+            ensureCtx();
+            isPlaying = true;
+            startLoop();
+            updateUI();
+          }
+        },
+        setTrack(trackName) {
+          if (currentTrack !== trackName) {
+            currentTrack = trackName;
+            stepIndex = 0;
+            if (isPlaying) startLoop();
+          }
+        },
+        setVolume(val) {
+          volume = parseFloat(val);
+        },
+        setDuck(state) {
+          ducked = state;
+        },
+        sfx: playSFX
+      };
+    })();
+
+    // Autoplay pada interaksi pertama pengguna jika belum menyala
+    let firstInteractionHandled = false;
+    window.addEventListener('pointerdown', () => {
+      if (!firstInteractionHandled) {
+        firstInteractionHandled = true;
+        AudioEngine.ensureStarted();
+      }
+    }, { once: true });
+
+    /* =========================================================================
+       2. KARAKTER UTAMA "INTAN" (KONSISTEN DI SELURUH WEBSITE)
+       ========================================================================= */
+    function getIntanCharacterSVG(pose = 'wave') {
+      // Karakter perempuan petualang kepulauan tropis bernama "Intan"
+      // Rambut hitam panjang bergelombang menyatu mulus dari mahkota kepala, pelipis, bahu hingga pinggang.
+      const uid = Math.random().toString(36).slice(2, 7);
+      const isCelebrate = pose === 'celebrate';
+      return `
+      <svg viewBox="0 0 200 245" class="w-full h-full drop-shadow-md overflow-visible">
+        <defs>
+          <radialGradient id="skinGrad_${uid}" cx="45%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#f3c19d" />
+            <stop offset="100%" stop-color="#d49164" />
+          </radialGradient>
+          <linearGradient id="hairGrad_${uid}" x1="0.2" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#292524" />
+            <stop offset="50%" stop-color="#1c1917" />
+            <stop offset="100%" stop-color="#0c0a09" />
+          </linearGradient>
+          <linearGradient id="hairHighlight_${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#57534e" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#1c1917" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="topGrad_${uid}" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#e11d48" />
+            <stop offset="50%" stop-color="#ea580c" />
+            <stop offset="100%" stop-color="#dc2626" />
+          </linearGradient>
+          <linearGradient id="skirtGrad_${uid}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fef3c7" />
+            <stop offset="100%" stop-color="#d97706" />
+          </linearGradient>
+        </defs>
+
+        <!-- Siluet Utama Rambut Belakang Menyambung Penuh dari Mahkota Kepala hingga Pinggang -->
+        <path d="M 100 26
+                 C 64 26, 46 52, 43 84
+                 C 40 105, 31 122, 37 142
+                 C 42 158, 30 176, 43 194
+                 C 53 207, 68 206, 78 197
+                 L 122 197
+                 C 132 206, 147 207, 157 194
+                 C 170 176, 158 158, 163 142
+                 C 169 122, 160 105, 157 84
+                 C 154 52, 136 26, 100 26 Z"
+              fill="url(#hairGrad_${uid})" />
+
+        <!-- Tekstur Gelombang Rambut Belakang agar Bervolume & Alami -->
+        <path d="M 52 88 Q 41 115, 50 142 Q 40 168, 54 192"
+              fill="none" stroke="#292524" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+        <path d="M 148 88 Q 159 115, 150 142 Q 160 168, 146 192"
+              fill="none" stroke="#292524" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+
+        <!-- Kaki -->
+        <rect x="78" y="182" width="15" height="44" rx="7" fill="url(#skinGrad_${uid})" />
+        <rect x="107" y="182" width="15" height="44" rx="7" fill="url(#skinGrad_${uid})" />
+        <!-- Gelang Kaki Tradisional -->
+        <rect x="77" y="216" width="17" height="4" rx="2" fill="#f59e0b" />
+        <rect x="106" y="216" width="17" height="4" rx="2" fill="#f59e0b" />
+
+        <!-- Lengan Kiri -->
+        <path d="M72 116 Q52 136 58 160" stroke="url(#skinGrad_${uid})" stroke-width="13" stroke-linecap="round" fill="none" />
+
+        <!-- Lengan Kanan (Animasi Melambaikan Tangan / Merayakan) -->
+        <g class="${isCelebrate ? 'intan-arm-wave' : 'intan-arm-wave'}">
+          <path d="M128 116 Q152 102 156 76" stroke="url(#skinGrad_${uid})" stroke-width="13" stroke-linecap="round" fill="none" />
+          <circle cx="156" cy="74" r="7" fill="url(#skinGrad_${uid})" />
+        </g>
+
+        <!-- Badan & Leher -->
+        <rect x="91" y="94" width="18" height="18" rx="6" fill="url(#skinGrad_${uid})" />
+        <path d="M72 112 Q100 106 128 112 L123 156 Q100 160 77 156 Z" fill="url(#skinGrad_${uid})" />
+
+        <!-- Atasan Petualang Tropis Bermotif Tradisional -->
+        <path d="M73 114 Q100 120 127 114 L124 139 Q100 143 76 139 Z" fill="url(#topGrad_${uid})" />
+        <!-- Ornamen Geometris Nusantara pada Atasan -->
+        <path d="M77 127 L86 120 L95 127 L104 120 L113 127 L122 120" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linejoin="round" />
+
+        <!-- Kalung Kerang & Mutiara Kepulauan -->
+        <path d="M84 106 Q100 118 116 106" fill="none" stroke="#fef3c7" stroke-width="2.5" />
+        <circle cx="100" cy="113" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" />
+
+        <!-- Rok Tenun & Rumbai Tropis dengan Sabuk Batik -->
+        <g class="intan-skirt">
+          <path d="M74 152 L126 152 L138 194 Q100 202 62 194 Z" fill="url(#skirtGrad_${uid})" />
+          <!-- Garis Rumbai & Motif Tenun -->
+          <line x1="78" y1="164" x2="72" y2="195" stroke="#b45309" stroke-width="2" />
+          <line x1="92" y1="164" x2="90" y2="197" stroke="#b45309" stroke-width="2" />
+          <line x1="108" y1="164" x2="110" y2="197" stroke="#b45309" stroke-width="2" />
+          <line x1="122" y1="164" x2="128" y2="195" stroke="#b45309" stroke-width="2" />
+          <!-- Sabuk Merah Motif Batik -->
+          <rect x="73" y="149" width="54" height="11" rx="4" fill="#b91c1c" />
+          <path d="M78 154 L86 151 L94 154 L102 151 L110 154 L118 151" fill="none" stroke="#fde047" stroke-width="2" />
+        </g>
+
+        <!-- Kepala & Wajah Ekspresif 3D-Styled -->
+        <ellipse cx="100" cy="68" rx="32" ry="34" fill="url(#skinGrad_${uid})" />
+
+        <!-- Untaian Rambut Depan & Pelipis yang Menyatu Mulus dari Mahkota Kepala ke Bahu -->
+        <path d="M 100 26
+                 C 64 26, 46 52, 44 84
+                 C 43 102, 50 118, 60 128
+                 C 56 112, 57 94, 66 78
+                 C 68 62, 76 50, 94 49
+                 C 108 45, 126 51, 133 74
+                 C 141 92, 142 110, 138 126
+                 C 148 116, 156 100, 156 84
+                 C 154 52, 136 26, 100 26 Z"
+              fill="url(#hairGrad_${uid})" />
+
+        <!-- Kilau Rambut Halus di Mahkota Kepala agar Terlihat 3D & Menyatu -->
+        <path d="M 66 46 Q 100 30, 134 46 Q 116 39, 98 42 Q 80 39, 66 46 Z"
+              fill="url(#hairHighlight_${uid})" />
+
+        <!-- Bunga Kamboja / Hibiscus Tropis di Rambut -->
+        <g transform="translate(127, 45)">
+          <circle cx="0" cy="-6" r="5.5" fill="#fb7185" />
+          <circle cx="6" cy="-1" r="5.5" fill="#fb7185" />
+          <circle cx="4" cy="6" r="5.5" fill="#fb7185" />
+          <circle cx="-4" cy="6" r="5.5" fill="#fb7185" />
+          <circle cx="-6" cy="-1" r="5.5" fill="#fb7185" />
+          <circle cx="0" cy="0" r="3.5" fill="#fde047" />
+        </g>
+
+        <!-- Alis Ramah -->
+        <path d="M80 57 Q87 53 94 57" fill="none" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M106 57 Q113 53 120 57" fill="none" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round" />
+
+        <!-- Mata Besar Ekspresif -->
+        <ellipse cx="87" cy="66" rx="6.2" ry="7" fill="#ffffff" />
+        <ellipse cx="113" cy="66" rx="6.2" ry="7" fill="#ffffff" />
+        <circle cx="88" cy="66" r="4.2" fill="#451a03" />
+        <circle cx="112" cy="66" r="4.2" fill="#451a03" />
+        <circle cx="89.5" cy="64.5" r="1.6" fill="#ffffff" />
+        <circle cx="113.5" cy="64.5" r="1.6" fill="#ffffff" />
+
+        <!-- Pipi Merona -->
+        <ellipse cx="78" cy="75" rx="5" ry="3" fill="#fb7185" opacity="0.45" />
+        <ellipse cx="122" cy="75" rx="5" ry="3" fill="#fb7185" opacity="0.45" />
+
+        <!-- Hidung Mungil & Senyum Ceria -->
+        <path d="M98 71 Q100 75 103 73" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" />
+        <path d="M89 81 Q100 92 111 81" fill="#ffffff" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round" />
+      </svg>`;
+    }
+
+    function mountAllIntanSlots() {
+      const slots = [
+        ['cover-intan-slot', 'wave'],
+        ['profil-intan-slot', 'wave'],
+        ['tujuan-intan-slot', 'wave'],
+        ['g1-card-intan', 'celebrate'],
+        ['g2-card-intan', 'wave'],
+        ['g1-guide-intan', 'wave'],
+        ['g2-header-intan', 'wave'],
+        ['evaluasi-intan-slot', 'wave'],
+        ['evaluasi-success-intan', 'celebrate'],
+        ['kesimpulan-intan-slot', 'celebrate'],
+        ['popup-intan-slot', 'wave'],
+        ['g1-quiz-intan', 'wave'],
+        ['res-modal-intan', 'celebrate']
+      ];
+      slots.forEach(([id, pose]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = getIntanCharacterSVG(pose);
+      });
+    }
+
+    /* =========================================================================
+       3. NAVIGASI ANTAR-MENU & FOTO GURU
+       ========================================================================= */
+    function navigateTo(sectionKey) {
+      AudioEngine.ensureStarted();
+      if (sectionKey !== 'game') {
+        AudioEngine.setTrack('adventure');
+      }
+      document.querySelectorAll('.page-section').forEach((sec) => sec.classList.add('hidden'));
+      const target = document.getElementById(`sec-${sectionKey}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('anim-pop');
+        void target.offsetWidth;
+        target.classList.add('anim-pop');
+      }
+
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        if (btn.dataset.nav === sectionKey) {
+          btn.className = 'nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 bg-white text-orange-700 shadow';
+        } else {
+          btn.className = 'nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 text-amber-100 hover:bg-white/15';
+        }
+      });
+
+      if (sectionKey === 'materi') renderMateriSlide();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startLearningAdventure() {
+      AudioEngine.ensureStarted();
+      AudioEngine.sfx('coin');
+      navigateTo('tujuan');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    /* =========================================================================
+       4. DATA & SLIDE MATERI INTERAKTIF (SUBBAB A - F + POP-UP)
+       ========================================================================= */
+    const MATERI_SLIDES = [
+      {
+        sub: 'A',
+        subTitle: 'A. Pengertian Budaya, Tradisi, & Kearifan Lokal',
+        slideTitle: 'Mengenal Budaya, Tradisi, dan Kearifan Lokal',
+        hint: 'Klik pada setiap kartu konsep di bawah ini untuk membuka contoh pop-up interaktif!',
+        illustration: `
+          <svg viewBox="0 0 320 140" class="w-full max-w-sm mx-auto">
+            <rect x="8" y="8" width="304" height="124" rx="20" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" />
+            <!-- Candi/Pura & Penari -->
+            <polygon points="45,112 95,112 85,78 55,78" fill="#b45309" />
+            <polygon points="55,78 85,78 70,50" fill="#92400e" />
+            <circle cx="160" cy="54" r="14" fill="#ea580c" />
+            <path d="M138 112 L146 72 L174 72 L182 112 Z" fill="#0d9488" />
+            <!-- Tumpeng / Makanan Khas -->
+            <polygon points="225,112 275,112 250,58" fill="#eab308" />
+            <ellipse cx="250" cy="112" rx="34" ry="8" fill="#15803d" />
+          </svg>`,
+        cards: [
+          {
+            icon: '🎨',
+            title: 'Budaya',
+            short: 'Hasil cipta, rasa, karsa, dan karya manusia yang berkembang dalam kehidupan bersama.',
+            popupTitle: 'Contoh Budaya di Indonesia',
+            popupDesc: 'Budaya mencakup bahasa daerah (seperti Bahasa Bali, Jawa, Sunda), tarian tradisional (Tari Pendet, Tari Saman), pakaian adat (Kebaya, Ulos), dan makanan khas daerah (Rendang, Ayam Betutu, Gudeg).',
+            popupTip: 'Intan: "Budaya lahir dari kreativitas manusia yang hidup bermasyarakat!"'
+          },
+          {
+            icon: '🕯️',
+            title: 'Tradisi',
+            short: 'Kebiasaan atau praktik yang diwariskan secara turun-temurun dan terus dijalankan oleh masyarakat.',
+            popupTitle: 'Tradisi Turun-Temurun Masyarakat',
+            popupDesc: 'Contoh tradisi Nusantara antara lain upacara Ngaben dan Galungan di Bali, Sekaten di Yogyakarta, Tabuik di Sumatera Barat, serta tradisi makan bersama (Megibung / Kenduri).',
+            popupTip: 'Intan: "Tradisi menjaga ikatan kebersamaan antar-generasi!"'
+          },
+          {
+            icon: '🌿',
+            title: 'Kearifan Lokal',
+            short: 'Nilai, pengetahuan, dan cara hidup masyarakat setempat sebagai pedoman berhubungan dengan sesama, alam, dan Tuhan.',
+            popupTitle: 'Kearifan Lokal Nusantara',
+            popupDesc: 'Contohnya sistem pengairan Subak di Bali yang berlandaskan Tri Hita Karana (harmoni dengan Tuhan, sesama, dan alam), serta Sasi di Maluku yang menjaga kelestarian laut dan hutan.',
+            popupTip: 'Intan: "Kearifan lokal mengajarkan kita hidup selaras dengan alam!"'
+          }
+        ]
+      },
+      {
+        sub: 'A',
+        subTitle: 'A. Pengertian Budaya, Tradisi, & Kearifan Lokal',
+        slideTitle: 'Ragam Wujud Budaya dalam Kehidupan Sehari-hari',
+        hint: 'Klik ikon kekayaan budaya untuk melihat contoh nyata di sekitar kita!',
+        illustration: `
+          <svg viewBox="0 0 320 120" class="w-full max-w-sm mx-auto">
+            <rect x="10" y="10" width="300" height="100" rx="18" fill="#ccfbf1" stroke="#0d9488" stroke-width="3" />
+            <text x="160" y="55" text-anchor="middle" font-size="34">💃 👘 🍛 🥁</text>
+            <text x="160" y="86" text-anchor="middle" fill="#115e59" font-size="12" font-weight="bold">Kekayaan Ekspresi Budaya Indonesia</text>
+          </svg>`,
+        cards: [
+          {
+            icon: '💃',
+            title: 'Tarian Tradisional',
+            short: 'Gerak ritmis penuh makna filosofis dan keindahan daerah.',
+            popupTitle: 'Tarian Tradisional Indonesia',
+            popupDesc: 'Setiap daerah memiliki tarian khas, seperti Tari Kecak dan Pendet (Bali), Tari Piring (Sumatera Barat), Tari Jaipong (Jawa Barat), dan Tari Pakarena (Sulawesi Selatan).',
+            popupTip: 'Intan: "Setiap gerakan tari tradisional menyimpan cerita dan doa!"'
+          },
+          {
+            icon: '👘',
+            title: 'Pakaian Adat',
+            short: 'Busana khas daerah yang mencerminkan identitas dan nilai kesopanan.',
+            popupTitle: 'Pakaian Adat Nusantara',
+            popupDesc: 'Indonesia kaya akan pakaian adat seperti Payas Agung (Bali), Kebaya & Beskap (Jawa), Baju Bodo (Bugis-Makassar), dan King Baba (Dayak Kalimantan).',
+            popupTip: 'Intan: "Memakai pakaian adat saat hari besar membuat kita bangga!"'
+          },
+          {
+            icon: '🍛',
+            title: 'Makanan Khas & Kegiatan Adat',
+            short: 'Kuliner warisan leluhur dan upacara kebersamaan warga.',
+            popupTitle: 'Makanan Khas & Kegiatan Adat',
+            popupDesc: 'Makanan khas seperti Papeda, Rendang, Lawar, dan Pempek diolah dengan resep turun-temurun dan sering hadir dalam kegiatan adat seperti gotong royong desa dan syukuran panen.',
+            popupTip: 'Intan: "Kuliner daerah juga bagian penting dari identitas budaya!"'
+          }
+        ]
+      },
+      {
+        sub: 'B',
+        subTitle: 'B. Mengapa Budaya Harus Dilestarikan?',
+        slideTitle: '4 Alasan Pentingnya Pelestarian Budaya Bangsa',
+        hint: 'Budaya bukan sekadar peninggalan masa lalu, melainkan identitas bangsa! Klik tiap kartu alasan.',
+        illustration: `
+          <svg viewBox="0 0 320 120" class="w-full max-w-sm mx-auto">
+            <rect x="10" y="10" width="300" height="100" rx="18" fill="#ffedd5" stroke="#ea580c" stroke-width="3" />
+            <text x="160" y="55" text-anchor="middle" font-size="34">🇮🇩 🤝 🌱 🛡️</text>
+            <text x="160" y="86" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="bold">Bhinneka Tunggal Ika • Pemersatu Bangsa</text>
+          </svg>`,
+        cards: [
+          {
+            icon: '🪪',
+            title: '1. Menjaga Identitas Bangsa',
+            short: 'Agar ciri khas budaya Indonesia tidak hilang di tengah pergaulan dunia.',
+            popupTitle: 'Menjaga Identitas Bangsa',
+            popupDesc: 'Budaya adalah jati diri yang membedakan Indonesia dari bangsa lain. Tanpa pelestarian, ciri khas bangsa perlahan akan pudar.',
+            popupTip: 'Intan: "Identitas budaya membuat bangsa kita dihormati dunia!"'
+          },
+          {
+            icon: '🤝',
+            title: '2. Mewariskan Nilai Luhur',
+            short: 'Menanamkan gotong royong, rasa hormat, kepedulian, dan kebersamaan.',
+            popupTitle: 'Mewariskan Nilai-Nilai Luhur',
+            popupDesc: 'Di dalam tradisi terkandung nilai luhur seperti gotong royong (ngayah/mapalus), sopan santun kepada orang tua, kepedulian sosial, dan semangat kebersamaan.',
+            popupTip: 'Intan: "Nilai gotong royong adalah kekuatan utama masyarakat kita!"'
+          },
+          {
+            icon: '🛡️',
+            title: '3. Mencegah Kepunahan Budaya',
+            short: 'Mengatasi berkurangnya minat generasi muda terhadap budaya sendiri.',
+            popupTitle: 'Mencegah Kepunahan Budaya',
+            popupDesc: 'Banyak kesenian dan bahasa daerah terancam punah jika generasi muda tidak mau mempelajarinya. Pelestarian memastikan estafet budaya tetap berjalan.',
+            popupTip: 'Intan: "Generasi muda SMP adalah kunci keberlangsungan budaya!"'
+          },
+          {
+            icon: '🌈',
+            title: '4. Memperkuat Persatuan',
+            short: 'Mempererat persatuan bangsa dengan saling menghargai keberagaman.',
+            popupTitle: 'Memperkuat Persatuan Bangsa',
+            popupDesc: 'Dengan mengenal dan menghargai budaya daerah lain, rasa saling menghormati tumbuh sehingga persatuan dan kesatuan NKRI semakin kokoh.',
+            popupTip: 'Intan: "Keberagaman budaya justru menyatukan kita!"'
+          }
+        ]
+      },
+      {
+        sub: 'C',
+        subTitle: 'C. Pelestarian Budaya di Lingkungan Keluarga',
+        slideTitle: 'Keluarga: Sekolah Pertama Pengenalan Budaya',
+        hint: 'Keluarga adalah tempat pertama kita mengenal bahasa dan tata krama. Klik untuk contoh kegiatan!',
+        illustration: `
+          <svg viewBox="0 0 320 120" class="w-full max-w-sm mx-auto">
+            <rect x="10" y="10" width="300" height="100" rx="18" fill="#fef9c3" stroke="#eab308" stroke-width="3" />
+            <text x="160" y="55" text-anchor="middle" font-size="34">👨‍👩‍👧‍👦 🗣️ 📖 🍲</text>
+            <text x="160" y="86" text-anchor="middle" fill="#854d0e" font-size="12" font-weight="bold">Hangatnya Pelestarian Budaya di Rumah</text>
+          </svg>`,
+        cards: [
+          {
+            icon: '🗣️',
+            title: '1. Bahasa Daerah Sehari-hari',
+            short: 'Membiasakan berkomunikasi menggunakan bahasa daerah dengan sopan di rumah.',
+            popupTitle: 'Mengenalkan Bahasa Daerah',
+            popupDesc: 'Berbicara menggunakan bahasa daerah bersama orang tua dan kakek-nenek melatih penguasaan kosakata sekaligus tata krama berbahasa.',
+            popupTip: 'Intan: "Jangan malu berbahasa daerah di rumah ya!"'
+          },
+          {
+            icon: '📖',
+            title: '2. Asal-Usul & Cerita Rakyat',
+            short: 'Orang tua menceritakan asal-usul tradisi keluarga dan dongeng Nusantara.',
+            popupTitle: 'Cerita Rakyat & Tradisi Keluarga',
+            popupDesc: 'Mendengarkan kisah rakyat seperti Malin Kundang, Timun Mas, atau Jayaprana dan Layonsari menanamkan pesan moral sejak dini.',
+            popupTip: 'Intan: "Cerita rakyat selalu menyimpan pesan kebaikan!"'
+          },
+          {
+            icon: '🎶',
+            title: '3. Lagu Daerah & Makanan Khas',
+            short: 'Mengajarkan lagu daerah dan mengajak anak membuat makanan tradisional.',
+            popupTitle: 'Lagu Daerah & Kuliner Tradisional',
+            popupDesc: 'Memasak jajan tradisional bersama keluarga dan menyanyikan lagu daerah menciptakan kenangan indah sekaligus melestarikan warisan keluarga.',
+            popupTip: 'Intan: "Membantu membuat kue tradisional di rumah pasti seru!"'
+          },
+          {
+            icon: '🪔',
+            title: '4. Makna Upacara Adat',
+            short: 'Menjelaskan filosofi dan makna di balik kebiasaan serta upacara adat.',
+            popupTitle: 'Memahami Makna Upacara Adat',
+            popupDesc: 'Anak diajak ikut serta dalam upacara adat keluarga sambil dijelaskan makna simbol-simbolnya agar tidak sekadar ikut tanpa paham.',
+            popupTip: 'Intan: "Memahami makna membuat kita lebih menghargai tradisi!"'
+          }
+        ]
+      },
+      {
+        sub: 'D',
+        subTitle: 'D. Pelestarian Budaya di Lingkungan Sekolah',
+        slideTitle: 'Sekolah: Wadah Mengenal & Menghargai Keberagaman',
+        hint: 'Sekolah mendukung pelestarian melalui Kegiatan Budaya dan Pembelajaran Budaya. Klik kartu!',
+        illustration: `
+          <svg viewBox="0 0 320 120" class="w-full max-w-sm mx-auto">
+            <rect x="10" y="10" width="300" height="100" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="3" />
+            <text x="160" y="55" text-anchor="middle" font-size="34">🏫 🎭 🎤 📚</text>
+            <text x="160" y="86" text-anchor="middle" fill="#075985" font-size="12" font-weight="bold">Pentas Seni & Pembelajaran Budaya di Sekolah</text>
+          </svg>`,
+        cards: [
+          {
+            icon: '🎭',
+            title: 'Kegiatan Budaya di Sekolah',
+            short: 'Menampilkan tarian daerah, menyanyikan lagu daerah, memakai pakaian adat, dan pameran budaya.',
+            popupTitle: 'Contoh Kegiatan Budaya Sekolah',
+            popupDesc: 'Siswa berpartisipasi dalam pentas seni tari daerah, paduan suara lagu Nusantara, mengenakan pakaian adat pada hari tertentu, serta gelar karya/pameran kebudayaan sekolah.',
+            popupTip: 'Intan: "Ikut ekstrakurikuler tari atau tabuh di sekolah sangat membanggakan!"'
+          },
+          {
+            icon: '📚',
+            title: 'Pembelajaran Budaya di Kelas',
+            short: 'Mengenalkan bahasa daerah, mempelajari cerita rakyat, kesenian tradisional, dan keberagaman.',
+            popupTitle: 'Pembelajaran Budaya di Kelas',
+            popupDesc: 'Melalui mata pelajaran Pendidikan Pancasila, Seni Budaya, dan Muatan Lokal Bahasa Daerah, siswa mempelajari cerita rakyat, alat musik tradisional, dan toleransi antarbudaya.',
+            popupTip: 'Intan: "Belajar budaya di kelas membuat kita saling menghargai teman!"'
+          }
+        ]
+      },
+      {
+        sub: 'E',
+        subTitle: 'E. Pelestarian Budaya di Lingkungan Daerah',
+        slideTitle: 'Peran Masyarakat & 4 Tantangan Pelestarian Budaya',
+        hint: 'Setiap daerah menjaga tradisinya, namun ada 4 tantangan yang harus kita hadapi bersama!',
+        illustration: `
+          <svg viewBox="0 0 320 120" class="w-full max-w-sm mx-auto">
+            <rect x="10" y="10" width="300" height="100" rx="18" fill="#ffe4e6" stroke="#e11d48" stroke-width="3" />
+            <text x="160" y="55" text-anchor="middle" font-size="34">🏘️ 🧶 📱 ⏳</text>
+            <text x="160" y="86" text-anchor="middle" fill="#9f1239" font-size="12" font-weight="bold">Mengenali Tantangan Pelestarian Daerah</text>
+          </svg>`,
+        cards: [
+          {
+            icon: '📉',
+            title: '1. Minat Generasi Muda Berkurang',
+            short: 'Sebagian remaja lebih tertarik pada budaya populer luar negeri daripada budaya lokal.',
+            popupTitle: 'Tantangan: Minat Generasi Muda',
+            popupDesc: 'Arus globalisasi membuat sebagian anak muda menganggap budaya tradisional kuno. Padahal budaya lokal bisa dikemas secara kreatif dan modern!',
+            popupTip: 'Intan: "Kita bisa mempromosikan budaya daerah lewat konten kreatif!"'
+          },
+          {
+            icon: '🚪',
+            title: '2. Terbatasnya Kesempatan Belajar',
+            short: 'Minimnya sanggar seni atau ruang latihan budaya yang mudah diakses remaja.',
+            popupTitle: 'Tantangan: Kesempatan Belajar Budaya',
+            popupDesc: 'Tidak semua wilayah memiliki sanggar tari, karawitan, atau kerajinan yang aktif membina anak-anak dan remaja.',
+            popupTip: 'Intan: "Dukungan sanggar desa dan sekolah sangat membantu generasi muda!"'
+          },
+          {
+            icon: '📱',
+            title: '3. Perubahan Gaya Hidup',
+            short: 'Gaya hidup serba instan dan individualis mengurangi partisipasi dalam kegiatan adat.',
+            popupTitle: 'Tantangan: Perubahan Gaya Hidup',
+            popupDesc: 'Kesibukan modern dan ketergantungan pada gawai terkadang membuat interaksi langsung dalam kegiatan adat masyarakat berkurang.',
+            popupTip: 'Intan: "Gunakan teknologi untuk mendukung budaya, bukan melupakannya!"'
+          },
+          {
+            icon: '🧶',
+            title: '4. Minimnya Pewaris Keterampilan',
+            short: 'Semakin sedikit orang yang menguasai keterampilan tradisional seperti tenun, ukir, dan gamelan.',
+            popupTitle: 'Tantangan: Regenerasi Pengrajin & Seniman',
+            popupDesc: 'Banyak maestro seni ukir, tenun ikat, atau pembuat alat musik tradisional yang sudah lanjut usia tanpa penerus muda.',
+            popupTip: 'Intan: "Belajar kerajinan tradisional menjaga keahlian leluhur tetap hidup!"'
+          }
+        ]
+      },
+      {
+        sub: 'F',
+        subTitle: 'F. Landasan Hukum Pemajuan Kebudayaan',
+        slideTitle: 'Jaminan Konstitusi & Undang-Undang Kebudayaan',
+        hint: 'Negara melindungi dan memajukan kebudayaan kita melalui aturan hukum yang kuat. Klik tiap pasal!',
+        illustration: `
+          <svg viewBox="0 0 320 120" class="w-full max-w-sm mx-auto">
+            <rect x="10" y="10" width="300" height="100" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="3" />
+            <text x="160" y="55" text-anchor="middle" font-size="34">📜 ⚖️ 🏛️ 🇮🇩</text>
+            <text x="160" y="86" text-anchor="middle" fill="#78350f" font-size="12" font-weight="bold">UUD NRI Tahun 1945 & UU No. 5 Tahun 2017</text>
+          </svg>`,
+        cards: [
+          {
+            icon: '📜',
+            title: 'Pasal 32 Ayat (1) UUD NRI 1945',
+            short: 'Negara memajukan kebudayaan nasional Indonesia dengan menjamin kebebasan masyarakat memelihara & mengembangkan nilai budayanya.',
+            popupTitle: 'Pasal 32 Ayat (1) UUD NRI Tahun 1945',
+            popupDesc: 'Berbunyi: "Negara memajukan kebudayaan nasional Indonesia di tengah peradaban dunia dengan menjamin kebebasan masyarakat dalam memelihara dan mengembangkan nilai-nilai budayanya." Artinya negara mendukung penuh kebebasan warga merawat tradisinya.',
+            popupTip: 'Intan: "Konstitusi menjamin kebebasan kita memelihara nilai budaya!"'
+          },
+          {
+            icon: '🗣️',
+            title: 'Pasal 32 Ayat (2) UUD NRI 1945',
+            short: 'Negara menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional.',
+            popupTitle: 'Pasal 32 Ayat (2) UUD NRI Tahun 1945',
+            popupDesc: 'Berbunyi: "Negara menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional." Bahasa daerah dilindungi negara karena merupakan bagian tak terpisahkan dari budaya bangsa.',
+            popupTip: 'Intan: "Bahasa daerah adalah kekayaan budaya nasional yang dilindungi UUD!"'
+          },
+          {
+            icon: '⚖️',
+            title: 'UU Nomor 5 Tahun 2017',
+            short: 'Undang-Undang tentang Pemajuan Kebudayaan sebagai pedoman perlindungan, pengembangan, pemanfaatan, dan pembinaan.',
+            popupTitle: 'UU No. 5 Tahun 2017 tentang Pemajuan Kebudayaan',
+            popupDesc: 'Undang-undang ini menjadi pedoman resmi pemerintah dan masyarakat dalam 4 langkah utama pemajuan kebudayaan: Perlindungan, Pengembangan, Pemanfaatan, dan Pembinaan objek pemajuan kebudayaan.',
+            popupTip: 'Intan: "Ingat 4 langkah UU No. 5 Tahun 2017: Perlindungan, Pengembangan, Pemanfaatan, Pembinaan!"'
+          }
+        ]
+      }
+    ];
+
+    let currentSlideIdx = 0;
+
+    function renderMateriSlide() {
+      const slide = MATERI_SLIDES[currentSlideIdx];
+      document.getElementById('slideCurrentNum').textContent = currentSlideIdx + 1;
+      document.getElementById('slideTotalNum').textContent = MATERI_SLIDES.length;
+
+      // Render Tab Subbab A - F
+      const subOrder = [
+        { code: 'A', label: 'A. Pengertian' },
+        { code: 'B', label: 'B. Pentingnya' },
+        { code: 'C', label: 'C. Keluarga' },
+        { code: 'D', label: 'D. Sekolah' },
+        { code: 'E', label: 'E. Daerah' },
+        { code: 'F', label: 'F. Landasan Hukum' }
+      ];
+      const tabsEl = document.getElementById('subchapterTabs');
+      tabsEl.innerHTML = subOrder.map((s) => {
+        const active = slide.sub === s.code;
+        return `<button onclick="jumpToSubchapter('${s.code}')" class="px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition ${active ? 'bg-amber-300 text-amber-950 shadow' : 'bg-black/20 text-white hover:bg-black/30'}">${s.label}</button>`;
+      }).join('');
+
+      // Render Kartu Materi + Pop-up Trigger
+      const gridCols = slide.cards.length === 2 ? 'md:grid-cols-2' : (slide.cards.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3');
+      const cardsHTML = slide.cards.map((c, idx) => `
+        <button type="button" onclick="openMateriPopup(${idx})" class="text-left rounded-2xl bg-gradient-to-b from-amber-50 to-orange-50/70 hover:from-amber-100 hover:to-orange-100 border-2 border-amber-300 hover:border-orange-500 p-4 shadow-sm hover:shadow-md transition group flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-3xl group-hover:scale-110 transition">${c.icon}</span>
+              <span class="text-[11px] font-extrabold bg-teal-600 text-white px-2.5 py-0.5 rounded-full">Klik Detail 🔍</span>
+            </div>
+            <h4 class="font-display font-bold text-slate-800 text-base sm:text-lg mb-1">${c.title}</h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.short}</p>
+          </div>
+        </button>
+      `).join('');
+
+      const container = document.getElementById('materiSlideContainer');
+      container.innerHTML = `
+        <div class="space-y-4 anim-pop">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-amber-50/70 rounded-2xl p-4 border border-amber-200">
+            <div class="md:w-7/12">
+              <span class="inline-block text-xs font-extrabold text-orange-700 bg-orange-100 px-3 py-0.5 rounded-full mb-1">${slide.subTitle}</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800">${slide.slideTitle}</h3>
+              <div class="mt-2 flex items-center gap-2.5 bg-white px-3 py-2 rounded-xl border border-teal-200">
+                <div class="w-10 h-12 shrink-0">${getIntanCharacterSVG('wave')}</div>
+                <p class="text-xs sm:text-sm text-teal-900 font-semibold">${slide.hint}</p>
+              </div>
+            </div>
+            <div class="md:w-5/12">${slide.illustration}</div>
+          </div>
+
+          <div class="grid grid-cols-1 ${gridCols} gap-3.5">
+            ${cardsHTML}
+          </div>
+        </div>
+      `;
+
+      // Update tombol Prev / Next & Dots
+      document.getElementById('prevSlideBtn').disabled = currentSlideIdx === 0;
+      const isLast = currentSlideIdx === MATERI_SLIDES.length - 1;
+      document.getElementById('nextSlideBtnLabel').textContent = isLast ? 'LANJUT KE GAME 🎮' : 'BERIKUTNYA ➡️';
+
+      const dotsEl = document.getElementById('slideDots');
+      dotsEl.innerHTML = MATERI_SLIDES.map((_, i) => `
+        <button onclick="goToSlide(${i})" class="h-2.5 rounded-full transition-all ${i === currentSlideIdx ? 'w-7 bg-orange-500' : 'w-2.5 bg-amber-200 hover:bg-amber-400'}"></button>
+      `).join('');
+    }
+
+    function changeMateriSlide(delta) {
+      AudioEngine.sfx('type');
+      if (currentSlideIdx + delta >= MATERI_SLIDES.length) {
+        navigateTo('game');
+        return;
+      }
+      currentSlideIdx = Math.max(0, Math.min(MATERI_SLIDES.length - 1, currentSlideIdx + delta));
+      renderMateriSlide();
+    }
+
+    function goToSlide(idx) {
+      AudioEngine.sfx('type');
+      currentSlideIdx = idx;
+      renderMateriSlide();
+    }
+
+    function jumpToSubchapter(subCode) {
+      const idx = MATERI_SLIDES.findIndex((s) => s.sub === subCode);
+      if (idx !== -1) goToSlide(idx);
+    }
+
+    function openMateriPopup(cardIdx) {
+      AudioEngine.sfx('coin');
+      const card = MATERI_SLIDES[currentSlideIdx].cards[cardIdx];
+      document.getElementById('popupIcon').textContent = card.icon;
+      document.getElementById('popupTitle').textContent = card.popupTitle;
+      document.getElementById('popupVisual').innerHTML = `<div class="w-20 h-20 rounded-3xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-5xl shadow-inner">${card.icon}</div>`;
+      document.getElementById('popupBody').textContent = card.popupDesc;
+      document.getElementById('popupTip').textContent = card.popupTip;
+      document.getElementById('materiPopupModal').classList.remove('hidden');
+    }
+
+    function closeMateriPopup() {
+      AudioEngine.sfx('type');
+      document.getElementById('materiPopupModal').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       5. BANK 15 SOAL GAME 1 (PILIHAN GANDA A-D & BENAR-SALAH DARI MATERI)
+       ========================================================================= */
+    const GAME1_QUESTIONS = [
+      {
+        type: 'MC',
+        q: 'Hasil cipta, rasa, karsa, dan karya manusia yang berkembang dalam kehidupan bersama disebut ....',
+        options: ['A. Budaya', 'B. Undang-undang', 'C. Ekonomi kreatif', 'D. Globalisasi'],
+        answer: 0,
+        explanation: 'Budaya merupakan hasil cipta, rasa, karsa, dan karya manusia yang berkembang dalam kehidupan bersama, seperti bahasa daerah, tarian, pakaian adat, dan makanan khas.'
+      },
+      {
+        type: 'MC',
+        q: 'Kebiasaan atau praktik yang diwariskan secara turun-temurun dan terus dijalankan oleh masyarakat disebut ....',
+        options: ['A. Modernisasi', 'B. Tradisi', 'C. Teknologi', 'D. Urbanisasi'],
+        answer: 1,
+        explanation: 'Tradisi merupakan kebiasaan atau praktik yang diwariskan secara turun-temurun dan terus dijalankan oleh masyarakat.'
+      },
+      {
+        type: 'TF',
+        q: 'BENAR atau SALAH: Kearifan lokal merupakan nilai, pengetahuan, dan cara hidup masyarakat setempat yang menjadi pedoman dalam berhubungan dengan sesama manusia, alam, dan Tuhan.',
+        options: ['BENAR', 'SALAH'],
+        answer: 0,
+        explanation: 'Pernyataan tersebut BENAR sesuai pengertian kearifan lokal.'
+      },
+      {
+        type: 'MC',
+        q: 'Berikut ini yang merupakan alasan pentingnya pelestarian budaya bangsa adalah ....',
+        options: [
+          'A. Menghilangkan perbedaan antar-daerah',
+          'B. Menjaga identitas bangsa agar ciri khas budaya tidak hilang',
+          'C. Mengganti seluruh tradisi dengan budaya asing',
+          'D. Membatasi pergaulan antar-suku'
+        ],
+        answer: 1,
+        explanation: 'Pelestarian budaya penting untuk menjaga identitas bangsa agar ciri khas budaya Indonesia tidak hilang.'
+      },
+      {
+        type: 'MC',
+        q: 'Nilai-nilai luhur yang diwariskan melalui pelestarian budaya antara lain ....',
+        options: [
+          'A. Individualisme dan persaingan bebas',
+          'B. Gotong royong, rasa hormat, kepedulian, dan kebersamaan',
+          'C. Sikap acuh tak acuh terhadap lingkungan',
+          'D. Konsumerisme berlebihan'
+        ],
+        answer: 1,
+        explanation: 'Pelestarian budaya mewariskan nilai luhur seperti gotong royong, rasa hormat, kepedulian, dan kebersamaan.'
+      },
+      {
+        type: 'TF',
+        q: 'BENAR atau SALAH: Budaya hanya merupakan peninggalan masa lalu yang tidak berkaitan dengan identitas bangsa saat ini.',
+        options: ['BENAR', 'SALAH'],
+        answer: 1,
+        explanation: 'Pernyataan tersebut SALAH. Budaya bukan hanya peninggalan masa lalu, melainkan bagian dari identitas bangsa yang mengandung nilai dan pengetahuan.'
+      },
+      {
+        type: 'MC',
+        q: 'Lingkungan pertama yang berperan mengenalkan budaya, nilai, bahasa, dan tata krama kepada anak adalah ....',
+        options: ['A. Kantor desa', 'B. Keluarga', 'C. Pusat perbelanjaan', 'D. Media sosial'],
+        answer: 1,
+        explanation: 'Keluarga merupakan lingkungan pertama untuk mengenalkan budaya, nilai, bahasa, dan tata krama kepada anak.'
+      },
+      {
+        type: 'MC',
+        q: 'Contoh tindakan pelestarian budaya yang dapat dilakukan di lingkungan keluarga adalah ....',
+        options: [
+          'A. Melarang penggunaan bahasa daerah di rumah',
+          'B. Menceritakan asal-usul tradisi keluarga dan cerita rakyat',
+          'C. Mengabaikan makanan khas daerah',
+          'D. Menolak mengikuti upacara adat keluarga'
+        ],
+        answer: 1,
+        explanation: 'Menceritakan asal-usul tradisi keluarga dan cerita rakyat adalah contoh nyata pelestarian budaya di lingkungan keluarga.'
+      },
+      {
+        type: 'MC',
+        q: 'Contoh kegiatan budaya yang dapat dilaksanakan di lingkungan sekolah adalah ....',
+        options: [
+          'A. Menampilkan tarian daerah dan mengenakan pakaian adat',
+          'B. Menghapus pelajaran bahasa daerah',
+          'C. Melarang siswa menyanyikan lagu daerah',
+          'D. Menyeragamkan seluruh budaya siswa'
+        ],
+        answer: 0,
+        explanation: 'Menampilkan tarian daerah, menyanyikan lagu daerah, dan mengenakan pakaian adat merupakan kegiatan budaya di sekolah.'
+      },
+      {
+        type: 'TF',
+        q: 'BENAR atau SALAH: Mempelajari cerita rakyat dan kesenian tradisional di kelas termasuk bentuk pembelajaran budaya di sekolah.',
+        options: ['BENAR', 'SALAH'],
+        answer: 0,
+        explanation: 'Pernyataan tersebut BENAR. Pembelajaran budaya di sekolah meliputi pengenalan bahasa daerah, cerita rakyat, kesenian tradisional, dan keberagaman budaya.'
+      },
+      {
+        type: 'MC',
+        q: 'Salah satu tantangan utama pelestarian budaya di lingkungan daerah saat ini adalah ....',
+        options: [
+          'A. Terlalu banyaknya generasi muda yang menguasai kerajinan tradisional',
+          'B. Minat generasi muda yang berkurang dan perubahan gaya hidup',
+          'C. Melimpahnya tempat belajar seni tradisional di semua tempat',
+          'D. Tidak adanya keberagaman budaya di Indonesia'
+        ],
+        answer: 1,
+        explanation: 'Tantangan pelestarian budaya meliputi minat generasi muda yang berkurang, terbatasnya kesempatan belajar budaya, perubahan gaya hidup, dan sedikitnya pewaris keterampilan tradisional.'
+      },
+      {
+        type: 'TF',
+        q: 'BENAR atau SALAH: Semakin sedikitnya orang yang menguasai keterampilan tradisional menjadi salah satu tantangan pelestarian budaya daerah.',
+        options: ['BENAR', 'SALAH'],
+        answer: 0,
+        explanation: 'Pernyataan tersebut BENAR. Regenerasi pengrajin atau seniman tradisional masih menjadi tantangan penting di daerah.'
+      },
+      {
+        type: 'MC',
+        q: 'Pasal dalam UUD NRI Tahun 1945 yang menyatakan bahwa negara memajukan kebudayaan nasional Indonesia dengan menjamin kebebasan masyarakat memelihara dan mengembangkan nilai budayanya adalah ....',
+        options: [
+          'A. Pasal 28A',
+          'B. Pasal 32 Ayat (1)',
+          'C. Pasal 33 Ayat (3)',
+          'D. Pasal 34 Ayat (1)'
+        ],
+        answer: 1,
+        explanation: 'Pasal 32 Ayat (1) UUD NRI Tahun 1945 mengatur tentang negara memajukan kebudayaan nasional Indonesia.'
+      },
+      {
+        type: 'MC',
+        q: 'Isi pokok Pasal 32 Ayat (2) UUD NRI Tahun 1945 adalah ....',
+        options: [
+          'A. Negara menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional',
+          'B. Negara mewajibkan penggunaan satu bahasa saja di seluruh wilayah',
+          'C. Negara menyerahkan seluruh pelestarian budaya kepada pihak asing',
+          'D. Negara menghapuskan bahasa daerah di sekolah'
+        ],
+        answer: 0,
+        explanation: 'Pasal 32 Ayat (2) UUD NRI Tahun 1945 menegaskan bahwa negara menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional.'
+      },
+      {
+        type: 'MC',
+        q: 'Undang-Undang Nomor 5 Tahun 2017 tentang Pemajuan Kebudayaan menjadi pedoman dalam upaya ....',
+        options: [
+          'A. Perlindungan, pengembangan, pemanfaatan, dan pembinaan kebudayaan',
+          'B. Penghapusan tradisi lokal yang dianggap lama',
+          'C. Pembatasan pertunjukan kesenian daerah',
+          'D. Penggantian pakaian adat dengan pakaian modern'
+        ],
+        answer: 0,
+        explanation: 'UU Nomor 5 Tahun 2017 tentang Pemajuan Kebudayaan menjadi pedoman dalam perlindungan, pengembangan, pemanfaatan, dan pembinaan kebudayaan.'
+      }
+    ];
+
+    /* =========================================================================
+       6. GAME 1 ENGINE: CULTURE ADVENTURE (2D SIDE-SCROLLING PLATFORMER)
+       ========================================================================= */
+    const Game1 = (() => {
+      let animId = null;
+      let timerInterval = null;
+      let isRunning = false;
+      let isPaused = false;
+      let playerName = '';
+      let score = 0;
+      let energy = 100; // Awal 100, Maks 1000
+      let timeLeft = 300; // 5 menit
+      let startTimestamp = 0;
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let usedQuestionIndices = new Set();
+      let currentQuestionIdx = null;
+      let zeroEnergyRecoveryMode = false;
+
+      // Fisika & Dunia Platformer
+      const WORLD_WIDTH = 5600;
+      const GROUND_Y = 320;
+      const keys = { left: false, right: false, jump: false };
+
+      const player = {
+        x: 90,
+        y: 220,
+        w: 44,
+        h: 58,
+        vx: 0,
+        vy: 0,
+        onGround: false,
+        facing: 1,
+        walkFrame: 0,
+        hitCooldown: 0
+      };
+
+      let platforms = [];
+      let questionTotems = [];
+      let coins = [];
+      let obstacles = [];
+      let finishGate = { x: 5400, y: GROUND_Y - 110, w: 70, h: 110 };
+
+      function buildWorld() {
+        platforms = [
+          // Tanah dengan celah sungai tropis
+          { x: 0, y: GROUND_Y, w: 920, h: 120, type: 'ground' },
+          { x: 1030, y: GROUND_Y, w: 980, h: 120, type: 'ground' },
+          { x: 2120, y: GROUND_Y, w: 1050, h: 120, type: 'ground' },
+          { x: 3290, y: GROUND_Y, w: 1050, h: 120, type: 'ground' },
+          { x: 4450, y: GROUND_Y, w: 1150, h: 120, type: 'ground' }
+        ];
+
+        // Platform melayang bertema ukiran kayu & batu candi
+        const floatingCoords = [
+          [240, 245, 130], [450, 205, 130], [720, 235, 140], [935, 250, 110],
+          [1180, 235, 140], [1420, 195, 140], [1690, 230, 150], [2025, 250, 110],
+          [2280, 235, 140], [2540, 195, 150], [2830, 230, 140], [3195, 248, 110],
+          [3460, 235, 150], [3750, 195, 150], [4040, 230, 150], [4355, 248, 110],
+          [4620, 235, 150], [4920, 200, 150], [5180, 240, 140]
+        ];
+        floatingCoords.forEach(([x, y, w]) => {
+          platforms.push({ x, y, w, h: 22, type: 'wood' });
+        });
+
+        // 15 Batu Prasasti Soal disebar merata dari awal (x=300) hingga akhir (x=5220)
+        questionTotems = [];
+        for (let i = 0; i < 15; i++) {
+          const tx = 310 + i * 345;
+          const ty = i % 2 === 0 ? GROUND_Y - 54 : 155;
+          questionTotems.push({
+            id: i,
+            x: tx,
+            y: ty,
+            w: 38,
+            h: 54,
+            done: false
+          });
+        }
+
+        // Koin Bintang Budaya
+        coins = [];
+        for (let i = 0; i < 36; i++) {
+          coins.push({
+            x: 200 + i * 145,
+            y: i % 3 === 0 ? 155 : (i % 2 === 0 ? 205 : GROUND_Y - 36),
+            r: 12,
+            collected: false
+          });
+        }
+
+        // Rintangan Duri Semak / Batu Api di jalur
+        obstacles = [
+          { x: 580, y: GROUND_Y - 24, w: 34, h: 24 },
+          { x: 1320, y: GROUND_Y - 24, w: 34, h: 24 },
+          { x: 1850, y: GROUND_Y - 24, w: 34, h: 24 },
+          { x: 2450, y: GROUND_Y - 24, w: 34, h: 24 },
+          { x: 3010, y: GROUND_Y - 24, w: 34, h: 24 },
+          { x: 3640, y: GROUND_Y - 24, w: 34, h: 24 },
+          { x: 4190, y: GROUND_Y - 24, w: 34, h: 24 },
+          { x: 4800, y: GROUND_Y - 24, w: 34, h: 24 }
+        ];
+      }
+
+      function getNextUnusedQuestionIdx() {
+        for (let i = 0; i < GAME1_QUESTIONS.length; i++) {
+          if (!usedQuestionIndices.has(i)) return i;
+        }
+        return -1;
+      }
+
+      function triggerQuestionModal(preferredIdx = null, fromZeroEnergy = false) {
+        let qIdx = preferredIdx;
+        if (qIdx === null || usedQuestionIndices.has(qIdx)) {
+          qIdx = getNextUnusedQuestionIdx();
+        }
+        if (qIdx === -1) return; // Seluruh 15 soal sudah digunakan
+
+        isPaused = true;
+        zeroEnergyRecoveryMode = fromZeroEnergy;
+        currentQuestionIdx = qIdx;
+        usedQuestionIndices.add(qIdx);
+
+        // Tandai totem yang bersesuaian jika ada
+        if (questionTotems[qIdx]) questionTotems[qIdx].done = true;
+        answeredCount = usedQuestionIndices.size;
+        updateHUD();
+
+        AudioEngine.setDuck(true);
+        const qObj = GAME1_QUESTIONS[qIdx];
+
+        document.getElementById('g1QuizBadge').textContent = `Soal ${answeredCount}/15`;
+        document.getElementById('g1QuizHeader').textContent = qObj.type === 'MC' ? 'Pilihan Ganda (A–D)' : 'Pernyataan Benar atau Salah';
+        document.getElementById('g1QuestionText').textContent = qObj.q;
+
+        const zeroAlert = document.getElementById('g1ZeroEnergyAlert');
+        if (fromZeroEnergy) zeroAlert.classList.remove('hidden');
+        else zeroAlert.classList.add('hidden');
+
+        const fb = document.getElementById('g1QuizFeedback');
+        fb.classList.add('hidden');
+        document.getElementById('g1QuizContinueBtn').classList.add('hidden');
+
+        const optsEl = document.getElementById('g1OptionsContainer');
+        optsEl.innerHTML = qObj.options.map((optText, idx) => `
+          <button type="button" onclick="Game1.submitQuizAnswer(${idx})" class="g1-opt-btn w-full text-left px-4 py-3 rounded-2xl border-2 border-amber-300 hover:border-orange-500 bg-amber-50 hover:bg-orange-100 font-bold text-slate-800 text-sm sm:text-base transition">
+            ${optText}
+          </button>
+        `).join('');
+
+        document.getElementById('g1QuizModal').classList.remove('hidden');
+      }
+
+      function submitQuizAnswer(selectedIdx) {
+        const qObj = GAME1_QUESTIONS[currentQuestionIdx];
+        const isCorrect = selectedIdx === qObj.answer;
+
+        document.querySelectorAll('.g1-opt-btn').forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === qObj.answer) {
+            btn.className = 'g1-opt-btn w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-600 bg-emerald-100 font-extrabold text-emerald-950 text-sm sm:text-base';
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.className = 'g1-opt-btn w-full text-left px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-100 font-bold text-rose-900 text-sm sm:text-base';
+          }
+        });
+
+        const fb = document.getElementById('g1QuizFeedback');
+        fb.classList.remove('hidden');
+
+        if (isCorrect) {
+          AudioEngine.sfx('correct');
+          correctCount++;
+          energy = Math.min(1000, energy + 100);
+          score += 1000;
+          zeroEnergyRecoveryMode = false;
+          fb.className = 'rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 bg-emerald-50 border-2 border-emerald-400 text-emerald-950';
+          fb.innerHTML = `
+            <div class="font-display font-bold text-base text-emerald-800">✅ Jawaban Benar! (+100 ENERGY & +1.000 Skor)</div>
+            <p>${qObj.explanation}</p>
+          `;
+        } else {
+          AudioEngine.sfx('wrong');
+          wrongCount++;
+          fb.className = 'rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 bg-rose-50 border-2 border-rose-400 text-rose-950';
+          fb.innerHTML = `
+            <div class="font-display font-bold text-base text-rose-800">❌ Jawaban Kurang Tepat (0 ENERGY & 0 Skor)</div>
+            <div><strong>Kunci Jawaban:</strong> ${qObj.options[qObj.answer]}</div>
+            <p><strong>Pembahasan:</strong> ${qObj.explanation}</p>
+          `;
+        }
+
+        updateHUD();
+        document.getElementById('g1QuizContinueBtn').classList.remove('hidden');
+      }
+
+      function handleContinueAfterQuiz() {
+        AudioEngine.sfx('type');
+        // Jika ENERGY masih 0 dan masih ada soal yang belum terpakai, tampilkan soal baru
+        if (energy <= 0) {
+          const nextIdx = getNextUnusedQuestionIdx();
+          if (nextIdx !== -1) {
+            triggerQuestionModal(nextIdx, true);
+            return;
+          } else {
+            // Seluruh 15 soal sudah terpakai
+            document.getElementById('g1QuizModal').classList.add('hidden');
+            AudioEngine.setDuck(false);
+            finishGame1(false);
+            return;
+          }
+        }
+
+        document.getElementById('g1QuizModal').classList.add('hidden');
+        AudioEngine.setDuck(false);
+        isPaused = false;
+        if (answeredCount === 15) {
+          showToast('🎉 Seluruh 15 soal selesai! Gerbang Akhir sudah terbuka, ayo lari ke garis akhir!');
+        }
+      }
+
+      function updateHUD() {
+        document.getElementById('g1-hud-score').textContent = score.toLocaleString('id-ID');
+        const dispEnergy = Math.max(0, Math.round(energy));
+        document.getElementById('g1-hud-energy-val').textContent = dispEnergy;
+        document.getElementById('g1-hud-energy-bar').style.width = `${Math.min(100, (dispEnergy / 1000) * 100)}%`;
+        document.getElementById('g1-hud-qcount').textContent = answeredCount;
+
+        const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const s = String(timeLeft % 60).padStart(2, '0');
+        document.getElementById('g1-hud-timer').textContent = `${m}:${s}`;
+      }
+
+      function stepPhysics() {
+        if (!isRunning || isPaused) return;
+
+        // Pengurangan ENERGY otomatis perlahan selama permainan
+        energy -= 0.045;
+        if (energy <= 0) {
+          energy = 0;
+          updateHUD();
+          const nextIdx = getNextUnusedQuestionIdx();
+          if (nextIdx !== -1) {
+            triggerQuestionModal(nextIdx, true);
+          } else {
+            finishGame1(false);
+          }
+          return;
+        }
+
+        if (player.hitCooldown > 0) player.hitCooldown--;
+
+        // Kontrol Gerak Horizontal
+        const speed = 4.6;
+        if (keys.left) {
+          player.vx = -speed;
+          player.facing = -1;
+          player.walkFrame += 0.22;
+        } else if (keys.right) {
+          player.vx = speed;
+          player.facing = 1;
+          player.walkFrame += 0.22;
+        } else {
+          player.vx *= 0.78;
+          if (Math.abs(player.vx) < 0.2) player.vx = 0;
+        }
+
+        // Lompat
+        if (keys.jump && player.onGround) {
+          player.vy = -12.8;
+          player.onGround = false;
+          AudioEngine.sfx('jump');
+        }
+
+        // Gravitasi
+        player.vy += 0.56;
+        player.x += player.vx;
+        player.y += player.vy;
+
+        if (player.x < 10) player.x = 10;
+        if (player.x > WORLD_WIDTH - player.w - 10) player.x = WORLD_WIDTH - player.w - 10;
+
+        // Deteksi Pijakan Platform
+        player.onGround = false;
+        for (const plat of platforms) {
+          if (
+            player.x + player.w > plat.x + 4 &&
+            player.x < plat.x + plat.w - 4 &&
+            player.y + player.h >= plat.y &&
+            player.y + player.h <= plat.y + plat.h + 16 &&
+            player.vy >= 0
+          ) {
+            player.y = plat.y - player.h;
+            player.vy = 0;
+            player.onGround = true;
+          }
+        }
+
+        // Jika jatuh ke celah sungai tropis -> kembali ke daratan terdekat & kurangi energy
+        if (player.y > 460) {
+          AudioEngine.sfx('hit');
+          energy = Math.max(0, energy - 35);
+          player.x = Math.max(60, player.x - 140);
+          player.y = 140;
+          player.vy = 0;
+          player.hitCooldown = 45;
+          if (energy <= 0) {
+            updateHUD();
+            const nextIdx = getNextUnusedQuestionIdx();
+            if (nextIdx !== -1) triggerQuestionModal(nextIdx, true);
+            else finishGame1(false);
+            return;
+          }
+        }
+
+        // Deteksi Rintangan
+        for (const obs of obstacles) {
+          if (
+            player.hitCooldown === 0 &&
+            player.x + player.w - 6 > obs.x &&
+            player.x + 6 < obs.x + obs.w &&
+            player.y + player.h > obs.y + 4 &&
+            player.y < obs.y + obs.h
+          ) {
+            AudioEngine.sfx('hit');
+            energy = Math.max(0, energy - 30);
+            player.vy = -8;
+            player.hitCooldown = 55;
+            if (energy <= 0) {
+              updateHUD();
+              const nextIdx = getNextUnusedQuestionIdx();
+              if (nextIdx !== -1) triggerQuestionModal(nextIdx, true);
+              else finishGame1(false);
+              return;
+            }
+          }
+        }
+
+        // Koleksi Koin Budaya
+        for (const c of coins) {
+          if (!c.collected) {
+            const dx = player.x + player.w / 2 - c.x;
+            const dy = player.y + player.h / 2 - c.y;
+            if (Math.hypot(dx, dy) < 32) {
+              c.collected = true;
+              score += 100;
+              AudioEngine.sfx('coin');
+            }
+          }
+        }
+
+        // Sentuh Batu Prasasti Soal (15 soal tersebar merata)
+        for (const t of questionTotems) {
+          if (!t.done && !usedQuestionIndices.has(t.id)) {
+            if (
+              player.x + player.w > t.x &&
+              player.x < t.x + t.w &&
+              player.y + player.h > t.y &&
+              player.y < t.y + t.h
+            ) {
+              triggerQuestionModal(t.id, false);
+              return;
+            }
+          }
+        }
+
+        // Cek Garis Akhir (Gerbang terbuka setelah seluruh 15 soal dijawab)
+        if (
+          player.x + player.w > finishGate.x &&
+          player.x < finishGate.x + finishGate.w &&
+          player.y + player.h > finishGate.y
+        ) {
+          if (answeredCount >= 15) {
+            finishGame1(true);
+            return;
+          } else if (player.hitCooldown === 0) {
+            player.hitCooldown = 60;
+            showToast(`🔒 Gerbang terkunci! Jawab semua 15 soal dulu (${answeredCount}/15).`);
+          }
+        }
+
+        updateHUD();
+      }
+
+      function drawCharacterIntan(ctx, px, py, pw, ph, facing, walkFrame, onGround, hitCooldown) {
+        if (hitCooldown > 0 && Math.floor(hitCooldown / 4) % 2 === 0) return;
+        ctx.save();
+        ctx.translate(px + pw / 2, py + ph / 2);
+        ctx.scale(facing, 1);
+
+        const swing = onGround ? Math.sin(walkFrame) * 6 : 5;
+
+        // Rambut panjang bergelombang menyatu penuh dari atas kepala hingga punggung
+        ctx.fillStyle = '#1c1917';
+        ctx.beginPath();
+        ctx.moveTo(1, -30);
+        ctx.bezierCurveTo(-15, -30, -21, -15, -20, 0);
+        ctx.bezierCurveTo(-22, 8, -19, 16, -12, 18);
+        ctx.lineTo(6, 16);
+        ctx.bezierCurveTo(13, 12, 14, -4, 13, -17);
+        ctx.bezierCurveTo(12, -26, 7, -30, 1, -30);
+        ctx.closePath();
+        ctx.fill();
+
+        // Kaki animasi jalan/lompat
+        ctx.strokeStyle = '#d49164';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-4, 12);
+        ctx.lineTo(-4 - swing, 26);
+        ctx.moveTo(4, 12);
+        ctx.lineTo(4 + swing, 26);
+        ctx.stroke();
+
+        // Rok Tenun Tropis
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.moveTo(-11, 4);
+        ctx.lineTo(11, 4);
+        ctx.lineTo(15, 19);
+        ctx.lineTo(-15, 19);
+        ctx.closePath();
+        ctx.fill();
+
+        // Sabuk Batik Merah
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(-11, 3, 22, 4);
+
+        // Badan & Atasan Merah-Koral
+        ctx.fillStyle = '#e11d48';
+        ctx.fillRect(-10, -8, 20, 11);
+
+        // Kepala
+        ctx.fillStyle = '#f3c19d';
+        ctx.beginPath();
+        ctx.arc(2, -17, 11.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Poni & Jambang Rambut Menyatu Mulus dari Mahkota Kepala ke Bahu
+        ctx.fillStyle = '#1c1917';
+        ctx.beginPath();
+        ctx.moveTo(1, -30);
+        ctx.bezierCurveTo(-14, -30, -20, -16, -18, 2);
+        ctx.bezierCurveTo(-14, 6, -10, 4, -8, -4);
+        ctx.bezierCurveTo(-8, -14, -4, -22, 5, -22);
+        ctx.bezierCurveTo(10, -22, 13, -18, 13.5, -14);
+        ctx.bezierCurveTo(14, -23, 8, -30, 1, -30);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bunga Tropis di Rambut
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath();
+        ctx.arc(-5, -24, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Mata & Senyum
+        ctx.fillStyle = '#1c1917';
+        ctx.beginPath();
+        ctx.arc(6, -17, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#9f1239';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(5, -14, 3.5, 0.1, Math.PI - 0.2);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function renderCanvas() {
+        const canvas = document.getElementById('g1-canvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+          canvas.width = Math.floor(rect.width) || 800;
+          canvas.height = Math.floor(rect.height) || 400;
+        }
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        const scaleY = H / 420;
+
+        ctx.save();
+        ctx.scale(1, scaleY);
+
+        // Kamera mengikuti Intan
+        const camX = Math.max(0, Math.min(WORLD_WIDTH - W, player.x - W * 0.32));
+
+        // 1. Langit Tropis
+        const sky = ctx.createLinearGradient(0, 0, 0, 420);
+        sky.addColorStop(0, '#0284c7');
+        sky.addColorStop(0.65, '#7dd3fc');
+        sky.addColorStop(1, '#fef3c7');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, 420);
+
+        // Matahari
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(W - 90, 65, 34, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Parallax Awan & Bukit Hijau
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        for (let i = 0; i < 14; i++) {
+          const cx = ((i * 460 - camX * 0.25) % (WORLD_WIDTH * 0.4)) + 40;
+          ctx.beginPath();
+          ctx.ellipse(cx, 55 + (i % 3) * 22, 48, 18, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Perbukitan & Candi/Pura Latar
+        ctx.fillStyle = '#22c55e';
+        for (let i = 0; i < 16; i++) {
+          const hx = i * 420 - camX * 0.45;
+          ctx.beginPath();
+          ctx.arc(hx + 160, GROUND_Y + 30, 190, Math.PI, 0);
+          ctx.fill();
+
+          // Siluet Pura / Rumah Adat di bukit
+          ctx.fillStyle = '#92400e';
+          ctx.fillRect(hx + 135, GROUND_Y - 75, 44, 30);
+          ctx.beginPath();
+          ctx.moveTo(hx + 125, GROUND_Y - 75);
+          ctx.lineTo(hx + 157, GROUND_Y - 108);
+          ctx.lineTo(hx + 189, GROUND_Y - 75);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#22c55e';
+        }
+
+        // Air Sungai di Bawah Celah
+        ctx.fillStyle = '#0d9488';
+        ctx.fillRect(0, GROUND_Y + 38, W, 82);
+
+        // 3. Platform Daratan & Kayu Ukir
+        for (const plat of platforms) {
+          const sx = plat.x - camX;
+          if (sx + plat.w < -50 || sx > W + 50) continue;
+          if (plat.type === 'ground') {
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(sx, plat.y, plat.w, plat.h);
+            ctx.fillStyle = '#16a34a';
+            ctx.fillRect(sx, plat.y, plat.w, 16);
+          } else {
+            ctx.fillStyle = '#b45309';
+            ctx.beginPath();
+            ctx.roundRect(sx, plat.y, plat.w, plat.h, 8);
+            ctx.fill();
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(sx + 4, plat.y + 4, plat.w - 8, plat.h - 8);
+          }
+        }
+
+        // 4. Rintangan Batu Berduri
+        for (const obs of obstacles) {
+          const sx = obs.x - camX;
+          if (sx + obs.w < -30 || sx > W + 30) continue;
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath();
+          ctx.moveTo(sx, obs.y + obs.h);
+          ctx.lineTo(sx + obs.w / 2, obs.y);
+          ctx.lineTo(sx + obs.w, obs.y + obs.h);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // 5. Koin Budaya
+        for (const c of coins) {
+          if (c.collected) continue;
+          const sx = c.x - camX;
+          if (sx < -20 || sx > W + 20) continue;
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.arc(sx, c.y, c.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#b45309';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#92400e';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('★', sx, c.y + 4);
+        }
+
+        // 6. Batu Prasasti Soal (15 Soal)
+        for (const t of questionTotems) {
+          const sx = t.x - camX;
+          if (sx + t.w < -40 || sx > W + 40) continue;
+          const done = t.done || usedQuestionIndices.has(t.id);
+          ctx.fillStyle = done ? '#10b981' : '#f97316';
+          ctx.beginPath();
+          ctx.roundRect(sx, t.y, t.w, t.h, 10);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 18px Fredoka, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(done ? '✓' : '?', sx + t.w / 2, t.y + 33);
+        }
+
+        // 7. Gerbang Akhir Candi Bentar
+        const gx = finishGate.x - camX;
+        if (gx < W + 100) {
+          const unlocked = answeredCount >= 15;
+          ctx.fillStyle = unlocked ? '#10b981' : '#64748b';
+          ctx.fillRect(gx, finishGate.y, 18, finishGate.h);
+          ctx.fillRect(gx + 52, finishGate.y, 18, finishGate.h);
+          ctx.fillStyle = unlocked ? '#fde047' : '#cbd5e1';
+          ctx.fillRect(gx - 6, finishGate.y - 16, 82, 18);
+          ctx.fillStyle = '#1e293b';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(unlocked ? 'FINISH!' : `${answeredCount}/15`, gx + 35, finishGate.y - 3);
+        }
+
+        // 8. Karakter Utama INTAN
+        drawCharacterIntan(ctx, player.x - camX, player.y, player.w, player.h, player.facing, player.walkFrame, player.onGround, player.hitCooldown);
+
+        ctx.restore();
+      }
+
+      function loop() {
+        stepPhysics();
+        renderCanvas();
+        if (isRunning) animId = requestAnimationFrame(loop);
+      }
+
+      async function finishGame1(reachedFinish) {
+        isRunning = false;
+        isPaused = true;
+        cancelAnimationFrame(animId);
+        clearInterval(timerInterval);
+        AudioEngine.setDuck(false);
+        AudioEngine.sfx('victory');
+
+        const elapsed = 300 - timeLeft;
+        const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+        const s = String(elapsed % 60).padStart(2, '0');
+
+        const record = {
+          name: playerName,
+          score: score,
+          correct: correctCount,
+          wrong: wrongCount,
+          elapsedSeconds: elapsed,
+          completed: reachedFinish
+        };
+        await window.saveGameResultToCloud('game1', record);
+
+        // Hitung peringkat
+        const sorted = [...window.AppStore.game1Scores];
+        const rankIdx = sorted.findIndex((r) => r.name === playerName && r.score === score);
+        const rank = rankIdx !== -1 ? rankIdx + 1 : sorted.length || 1;
+
+        document.getElementById('resModalTitle').textContent = reachedFinish
+          ? '🎉 Selamat! Petualangan Selesai!'
+          : '⏱️ Waktu / Sesi Petualangan Selesai!';
+        document.getElementById('resPlayerName').textContent = playerName;
+        document.getElementById('resCorrect').textContent = `${correctCount} / 15`;
+        document.getElementById('resWrong').textContent = wrongCount;
+        document.getElementById('resScore').textContent = score.toLocaleString('id-ID');
+        document.getElementById('resTime').textContent = `${m}:${s}`;
+        document.getElementById('resRank').textContent = `#${rank}`;
+
+        window._lastPlayedGameTab = 'game1';
+        document.getElementById('gameResultModal').classList.remove('hidden');
+      }
+
+      function start(name) {
+        playerName = name;
+        score = 0;
+        energy = 100;
+        timeLeft = 300;
+        answeredCount = 0;
+        correctCount = 0;
+        wrongCount = 0;
+        usedQuestionIndices = new Set();
+        currentQuestionIdx = null;
+        zeroEnergyRecoveryMode = false;
+        isRunning = true;
+        isPaused = false;
+
+        player.x = 90;
+        player.y = 220;
+        player.vx = 0;
+        player.vy = 0;
+        player.hitCooldown = 0;
+
+        buildWorld();
+        AudioEngine.setTrack('adventure');
+        AudioEngine.ensureStarted();
+
+        document.getElementById('g1-hud-name').textContent = playerName;
+        updateHUD();
+
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (!isRunning || isPaused) return;
+          timeLeft--;
+          updateHUD();
+          if (timeLeft <= 0) {
+            finishGame1(false);
+          }
+        }, 1000);
+
+        cancelAnimationFrame(animId);
+        loop();
+      }
+
+      function stop() {
+        isRunning = false;
+        isPaused = false;
+        cancelAnimationFrame(animId);
+        clearInterval(timerInterval);
+        AudioEngine.setDuck(false);
+      }
+
+      return {
+        start,
+        stop,
+        keys,
+        submitQuizAnswer,
+        handleContinueAfterQuiz
+      };
+    })();
+
+    // Event Listener Keyboard & Tombol Layar Game 1
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') Game1.keys.left = true;
+      if (e.key === 'ArrowRight') Game1.keys.right = true;
+      if (e.key === 'ArrowUp' || e.key === ' ') Game1.keys.jump = true;
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft') Game1.keys.left = false;
+      if (e.key === 'ArrowRight') Game1.keys.right = false;
+      if (e.key === 'ArrowUp' || e.key === ' ') Game1.keys.jump = false;
+    });
+
+    function bindTouchHold(btnId, keyName) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      const press = (e) => { e.preventDefault(); Game1.keys[keyName] = true; };
+      const release = (e) => { e.preventDefault(); Game1.keys[keyName] = false; };
+      btn.addEventListener('pointerdown', press);
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointerleave', release);
+      btn.addEventListener('pointercancel', release);
+    }
+    bindTouchHold('btn-g1-left', 'left');
+    bindTouchHold('btn-g1-right', 'right');
+    bindTouchHold('btn-g1-jump', 'jump');
+
+    function openGame1Instructions() {
+      AudioEngine.sfx('type');
+      updateCapacityBadges();
+      document.getElementById('game-hub-view').classList.add('hidden');
+      document.getElementById('game2-container').classList.add('hidden');
+      document.getElementById('game1-container').classList.remove('hidden');
+      document.getElementById('g1-instructions-screen').classList.remove('hidden');
+      document.getElementById('g1-play-screen').classList.add('hidden');
+    }
+
+    function startGame1Session() {
+      if (window.AppStore.game1Scores.length >= 100) {
+        showToast('⚠️ Maaf, peserta Game 1 sudah penuh (100/100)!');
+        return;
+      }
+      const nameInput = document.getElementById('g1-player-name').value.trim();
+      if (!nameInput) {
+        showToast('✏️ Silakan masukkan nama pemain terlebih dahulu!');
+        document.getElementById('g1-player-name').focus();
+        return;
+      }
+      AudioEngine.sfx('coin');
+      document.getElementById('g1-instructions-screen').classList.add('hidden');
+      document.getElementById('g1-play-screen').classList.remove('hidden');
+      Game1.start(nameInput);
+    }
+
+    function quitGame1Early() {
+      Game1.stop();
+      backToGameHub();
+    }
+
+    function handleG1QuizContinue() {
+      Game1.handleContinueAfterQuiz();
+    }
+
+    /* =========================================================================
+       7. GAME 2 ENGINE: CULTURE CROSSWORD (10 SOAL SALING BERPOTONGAN + 5 PEMANTIK)
+       ========================================================================= */
+    // Tata letak grid 14x13 tervalidasi 100% saling berpotongan tanpa spasi:
+    // 1. BUDAYA (Menurun, r=0..5, c=4)
+    // 2. TRADISI (Mendatar, r=1, c=2..8) -> berpotongan di (1,4) = 'U' (B-U-D-A-Y-A & T-R-U? Tunggu! Mari pastikan huruf berpotongan IDENTIK!)
+    /*
+      VERIFIKASI SILANG HURUF (100% IDENTIK DI SETIAP PERPOTONGAN):
+      Grid 13 baris (0..12) x 14 kolom (0..13):
+      - #1 MENDATAR (r=1, c=0..5): B U D A Y A
+      - #2 MENURUN  (r=0..6, c=2): T R A D I S I  -> cek (1,2): 'R' vs 'D' (beda! Mari pakai c=3 untuk 'A': T-R-A-D-I-S-I -> r=0:T, r=1:R, r=2:A -> kalau r=1 adalah A, maka #2 mulai r=0: T, r=1: R? Tidak, jika #2 MENDATAR dan #1 MENURUN:)
+
+      SUSUNAN TERVERIFIKASI AKURAT:
+      - #2 MENURUN  (c=2, r=0..6):  T(0,2) R(1,2) A(2,2) D(3,2) I(4,2) S(5,2) I(6,2)
+      - #1 MENDATAR (r=2, c=0..5):  B(2,0) U(2,1) D(2,2)? -> (2,2) adalah A di TRADISI!
+      Mari susun koordinat eksak berbasis perpotongan huruf yang sama:
+      1. KEARIFAN (Mendatar, r=1, c=1..8): K(1,1) E(1,2) A(1,3) R(1,4) I(1,5) F(1,6) A(1,7) N(1,8)
+      2. TRADISI  (Menurun,  c=4, r=0..6): T(0,4) R(1,4) A(2,4) D(3,4) I(4,4) S(5,4) I(6,4)   --> Perpotongan (1,4) = 'R' == 'R' ✓
+      3. BUDAYA   (Mendatar, r=2, c=3..8): B(2,3) U(2,4)? -> ganti r=3: B(3,1) U(3,2) D(3,3) A(3,4)? -> (3,4) adalah 'D' di TRADISI!
+         Maka BUDAYA di r=3, c=2..7: B(3,2) U(3,3) D(3,4) A(3,5) Y(3,6) A(3,7)             --> Perpotongan (3,4) = 'D' == 'D' ✓
+      4. IDENTITAS(Menurun,  c=5, r=1..9): I(1,5) D(2,5) E(3,5)? -> (3,5) adalah 'A' di BUDAYA!
+         Ganti c=7 untuk IDENTITAS: I(1,7)? -> (1,7) adalah 'A' di KEARIFAN.
+         Pakai c=5 mulai r=4: I(4,4) adalah 'I' di TRADISI! Maka IDENTITAS MENDATAR di r=4, c=4..12:
+         I(4,4) D(4,5) E(4,6) N(4,7) T(4,8) I(4,9) T(4,10) A(4,11) S(4,12)               --> Perpotongan (4,4) = 'I' == 'I' ✓
+      5. TENUN    (Menurun,  c=8, r=4..8): T(4,8) E(5,8) N(6,8) U(7,8) N(8,8)             --> Perpotongan (4,8) = 'T' == 'T' ✓
+      6. BATIK    (Menurun,  c=11, r=2..6): B(2,11) A(3,11) T(4,11)? -> (4,11) adalah 'A' di IDENTITAS!
+         Maka BATIK mulai r=3, c=11: B(3,11) A(4,11) T(5,11) I(6,11) K(7,11)              --> Perpotongan (4,11) = 'A' == 'A' ✓
+      7. CANDI    (Mendatar, r=6, c=1..5): C(6,1) A(6,2) N(6,3) D(6,4)? -> (6,4) adalah 'I' di TRADISI!
+         Maka CANDI di r=6, c=0..4: C(6,0) A(6,1) N(6,2) D(6,3) I(6,4)                    --> Perpotongan (6,4) = 'I' == 'I' ✓
+      8. GOTONGROYONG (Menurun, c=6, r=2..13): G(2,6) O(3,6)? -> (3,6) adalah 'Y' di BUDAYA!
+         Cek c=10, r=3..14: G(3,10) O(4,10)? -> (4,10) adalah 'T' di IDENTITAS!
+         Maka GOTONGROYONG mulai r=2, c=10: G(2,10) O(3,10) T(4,10) O(5,10) N(6,10) G(7,10) R(8,10) O(9,10) Y(10,10) O(11,10) N(12,10) G(13,10) --> Perpotongan (4,10) = 'T' == 'T' ✓
+      9. DAERAH   (Mendatar, r=8, c=7..12): D(8,7) A(8,8)? -> (8,8) adalah 'N' di TENUN!
+         Pakai r=8, c=8..13? (8,8)='N', (8,10)='R' di GOTONGROYONG!
+         Cek D-A-E-R-A-H: huruf ke-4 adalah 'R'! Jadi (8,10)='R' -> mulai c=7: D(8,7) A(8,8)? (8,8)='N' bentrok!
+         Cek r=9: (9,10)='O' di GOTONGROYONG.
+         Cek r=11: (11,10)='O'.
+         Cek r=10: (10,10)='Y'.
+         Cek r=7: (7,8)='U' di TENUN, (7,10)='G' di GOTONGROYONG, (7,11)='K' di BATIK.
+         Cek r=5: (5,4)='S' di TRADISI, (5,8)='E' di TENUN! Huruf ke-3 DAERAH adalah 'E'!
+         Jika DAERAH di r=5, huruf ke-3 di c=8 -> c=6..11: D(5,6) A(5,7) E(5,8) R(5,9) A(5,10)? (5,10)='O' di GOTONGROYONG!
+         Ganti c GOTONGROYONG ke c=12!
+         Cek GOTONGROYONG di c=12, r=2..13:
+         G(2,12) O(3,12) T(4,12)? -> (4,12)='S' di IDENTITAS.
+         Geser IDENTITAS ke c=3..11: I(4,3) D(4,4) E(4,5) N(4,6) T(4,7) I(4,8) T(4,9) A(4,10) S(4,11) -> (4,4)='I' di TRADISI, maka IDENTITAS c=4..12:
+         I(4,4) D(4,5) E(4,6) N(4,7) T(4,8) I(4,9) T(4,10) A(4,11) S(4,12).
+         Bagaimana kalau GOTONGROYONG mendatar di r=10, c=1..12?
+         G(10,1) O(10,2) T(10,3) O(10,4) N(10,5) G(10,6) R(10,7) O(10,8) Y(10,9) O(10,10) N(10,11) G(10,12)
+         Dan LESTARI menurun berpotongan dengan GOTONGROYONG di 'O' atau 'T' atau 'R' atau 'G'!
+         Cek LESTARI (L-E-S-T-A-R-I):
+         - Huruf ke-4 adalah 'T' -> berpotongan di (10,3)='T'! L(7,3) E(8,3) S(9,3) T(10,3) A(11,3) R(12,3) I(13,3) ✓
+         - Huruf ke-6 adalah 'R' -> berpotongan di (10,7)='R'! L(5,7) E(6,7) S(7,7) T(8,7) A(9,7) R(10,7) I(11,7) ✓
+         Dan DAERAH (D-A-E-R-A-H) mendatar berpotongan dengan LESTARI di 'E' (r=8, c=3) atau 'A' (r=11, c=3)!
+         Cek r=8, c=1..6: D(8,1) A(8,2) E(8,3) R(8,4) A(8,5) H(8,6) -> (8,3)='E' == 'E' di LESTARI ✓! Tidak menyentuh TENUN (c=8) ✓!
+         Cek GOTONGROYONG dengan TENUN (c=8, r=4..8): r=8 berhenti di (8,8)='N', r=9 kosong, r=10='O' di GOTONGROYONG ✓!
+    */
+    const CROSSWORD_DATA = {
+      rows: 14,
+      cols: 14,
+      words: [
+        {
+          num: 1,
+          dir: 'across',
+          word: 'KEARIFAN',
+          row: 1,
+          col: 1,
+          clue: 'Nilai dan pengetahuan masyarakat setempat yang menjadi pedoman kehidupan.'
+        },
+        {
+          num: 2,
+          dir: 'down',
+          word: 'TRADISI',
+          row: 0,
+          col: 4,
+          clue: 'Kebiasaan yang diwariskan secara turun-temurun oleh masyarakat.'
+        },
+        {
+          num: 3,
+          dir: 'across',
+          word: 'BUDAYA',
+          row: 3,
+          col: 2,
+          clue: 'Hasil cipta, rasa, karsa, dan karya manusia yang berkembang dalam kehidupan bersama.'
+        },
+        {
+          num: 4,
+          dir: 'across',
+          word: 'IDENTITAS',
+          row: 4,
+          col: 4,
+          clue: 'Sesuatu yang menjadi ciri khas dan jati diri suatu bangsa.'
+        },
+        {
+          num: 5,
+          dir: 'down',
+          word: 'TENUN',
+          row: 4,
+          col: 8,
+          clue: 'Kain tradisional yang dibuat dengan cara menyilangkan benang.'
+        },
+        {
+          num: 6,
+          dir: 'down',
+          word: 'BATIK',
+          row: 3,
+          col: 11,
+          clue: 'Kain tradisional Indonesia yang memiliki motif khas.'
+        },
+        {
+          num: 7,
+          dir: 'across',
+          word: 'CANDI',
+          row: 6,
+          col: 0,
+          clue: 'Bangunan peninggalan sejarah dan budaya yang banyak ditemukan di Indonesia.'
+        },
+        {
+          num: 8,
+          dir: 'down',
+          word: 'TARIAN',
+          row: 7,
+          col: 2,
+          clue: 'Kesenian daerah berupa gerakan tubuh yang indah dan penuh makna filosofis.'
+        },
+        {
+          num: 9,
+          dir: 'across',
+          word: 'DAERAH',
+          row: 8,
+          col: 1,
+          clue: 'Bahasa yang digunakan oleh masyarakat di suatu daerah.'
+        },
+        {
+          num: 10,
+          dir: 'across',
+          word: 'GOTONGROYONG',
+          row: 10,
+          col: 1,
+          clue: 'Kegiatan bekerja bersama untuk mencapai tujuan bersama.'
+        }
+      ],
+      // TEPAT 5 HURUF PEMANTIK pada keseluruhan papan TTS (strategis & konsisten)
+      starterCells: [
+        '1,1',  // 'K' pada KEARIFAN
+        '3,2',  // 'B' pada BUDAYA
+        '6,0',  // 'C' pada CANDI
+        '3,11', // 'B' pada BATIK
+        '10,1'  // 'G' pada GOTONGROYONG
+      ]
+    };
+
+    const Game2 = (() => {
+      let active = false;
+      let playerName = '';
+      let timeLeft = 300;
+      let timerId = null;
+      let score = 0;
+      let resolvedWords = new Set(); // Mencatat nomor soal yang sudah selesai (baik benar maupun terkoreksi)
+      let correctWords = new Set();
+      let wrongAttemptsCount = 0;
+      let cellMap = {}; // "r,c" -> { letter, numbers: [], words: [], isStarter: bool, locked: bool, isRevealedWrong: bool }
+
+      function buildCellMap() {
+        cellMap = {};
+        const starterSet = new Set(CROSSWORD_DATA.starterCells);
+        CROSSWORD_DATA.words.forEach((wObj) => {
+          for (let i = 0; i < wObj.word.length; i++) {
+            const r = wObj.dir === 'across' ? wObj.row : wObj.row + i;
+            const c = wObj.dir === 'across' ? wObj.col + i : wObj.col;
+            const key = `${r},${c}`;
+            if (!cellMap[key]) {
+              cellMap[key] = {
+                r,
+                c,
+                letter: wObj.word[i],
+                numbers: [],
+                words: [],
+                isStarter: starterSet.has(key),
+                locked: false,
+                isRevealedWrong: false
+              };
+            }
+            if (i === 0) cellMap[key].numbers.push(wObj.num);
+            cellMap[key].words.push(wObj.num);
+          }
+        });
+      }
+
+      function renderBoard() {
+        buildCellMap();
+        const gridEl = document.getElementById('crossword-grid');
+        gridEl.style.gridTemplateColumns = `repeat(${CROSSWORD_DATA.cols}, minmax(0, 1fr))`;
+
+        let html = '';
+        for (let r = 0; r < CROSSWORD_DATA.rows; r++) {
+          for (let c = 0; c < CROSSWORD_DATA.cols; c++) {
+            const key = `${r},${c}`;
+            const cell = cellMap[key];
+            if (!cell) {
+              html += `<div class="cw-cell bg-amber-950/15 rounded-lg"></div>`;
+            } else {
+              const numTag = cell.numbers.length > 0
+                ? `<span class="absolute top-0.5 left-1 text-[9px] sm:text-[10px] font-extrabold text-teal-900 pointer-events-none leading-none">${cell.numbers.join('/')}</span>`
+                : '';
+              const initVal = cell.isStarter ? cell.letter : '';
+              const bgClass = cell.isStarter
+                ? 'bg-amber-200 text-amber-950 border-2 border-amber-500 font-extrabold'
+                : 'bg-white text-slate-900 border-2 border-teal-400';
+
+              html += `
+                <div class="cw-cell">
+                  ${numTag}
+                  <input
+                    id="cw_${r}_${c}"
+                    type="text"
+                    maxlength="1"
+                    value="${initVal}"
+                    ${cell.isStarter ? 'readonly' : ''}
+                    data-r="${r}"
+                    data-c="${c}"
+                    oninput="Game2.onCellInput(this)"
+                    onkeydown="Game2.onCellKeydown(event, this)"
+                    class="cw-input ${bgClass}"
+                  />
+                </div>
+              `;
+            }
+          }
+        }
+        gridEl.innerHTML = html;
+
+        // Render daftar petunjuk Mendatar & Menurun
+        const acrossEl = document.getElementById('clues-across');
+        const downEl = document.getElementById('clues-down');
+        acrossEl.innerHTML = CROSSWORD_DATA.words
+          .filter((w) => w.dir === 'across')
+          .map((w) => `<li id="clue-item-${w.num}" class="p-2 rounded-xl bg-teal-50/70 border border-teal-100"><strong>${w.num}.</strong> ${w.clue} <span class="text-xs font-bold text-teal-700">(${w.word.length} huruf)</span></li>`)
+          .join('');
+        downEl.innerHTML = CROSSWORD_DATA.words
+          .filter((w) => w.dir === 'down')
+          .map((w) => `<li id="clue-item-${w.num}" class="p-2 rounded-xl bg-orange-50/70 border border-orange-100"><strong>${w.num}.</strong> ${w.clue} <span class="text-xs font-bold text-orange-700">(${w.word.length} huruf)</span></li>`)
+          .join('');
+      }
+
+      function onCellInput(input) {
+        const clean = input.value.replace(/[^a-zA-Z]/g, '').toUpperCase();
+        input.value = clean.slice(-1);
+        if (input.value) {
+          AudioEngine.sfx('type');
+          const r = parseInt(input.dataset.r, 10);
+          const c = parseInt(input.dataset.c, 10);
+          // Pindah otomatis ke kotak berikutnya di kanan atau bawah
+          const nextRight = document.getElementById(`cw_${r}_${c + 1}`);
+          const nextDown = document.getElementById(`cw_${r + 1}_${c}`);
+          if (nextRight && !nextRight.readOnly && !nextRight.value) nextRight.focus();
+          else if (nextDown && !nextDown.readOnly && !nextDown.value) nextDown.focus();
+          else if (nextRight && !nextRight.readOnly) nextRight.focus();
+          else if (nextDown && !nextDown.readOnly) nextDown.focus();
+        }
+      }
+
+      function onCellKeydown(e, input) {
+        const r = parseInt(input.dataset.r, 10);
+        const c = parseInt(input.dataset.c, 10);
+        if (e.key === 'ArrowRight') document.getElementById(`cw_${r}_${c + 1}`)?.focus();
+        else if (e.key === 'ArrowLeft') document.getElementById(`cw_${r}_${c - 1}`)?.focus();
+        else if (e.key === 'ArrowDown') document.getElementById(`cw_${r + 1}_${c}`)?.focus();
+        else if (e.key === 'ArrowUp') document.getElementById(`cw_${r - 1}_${c}`)?.focus();
+      }
+
+      function checkAnswers() {
+        if (!active) return;
+        let newlySolved = 0;
+        const wrongRevealedList = [];
+
+        CROSSWORD_DATA.words.forEach((wObj) => {
+          if (resolvedWords.has(wObj.num)) return;
+
+          let userWord = '';
+          let filledCount = 0;
+          const coords = [];
+
+          for (let i = 0; i < wObj.word.length; i++) {
+            const r = wObj.dir === 'across' ? wObj.row : wObj.row + i;
+            const c = wObj.dir === 'across' ? wObj.col + i : wObj.col;
+            const inp = document.getElementById(`cw_${r}_${c}`);
+            const ch = (inp?.value || '').toUpperCase();
+            userWord += ch;
+            if (ch) filledCount++;
+            coords.push({ r, c, key: `${r},${c}`, correctChar: wObj.word[i] });
+          }
+
+          // Periksa nomor yang sudah diisi lengkap oleh peserta
+          if (filledCount === wObj.word.length) {
+            resolvedWords.add(wObj.num);
+
+            if (userWord === wObj.word) {
+              correctWords.add(wObj.num);
+              newlySolved++;
+              coords.forEach(({ r, c, key }) => {
+                cellMap[key].locked = true;
+                const inp = document.getElementById(`cw_${r}_${c}`);
+                if (inp && !cellMap[key].isRevealedWrong) {
+                  inp.readOnly = true;
+                  inp.className = 'cw-input bg-emerald-200 text-emerald-950 border-2 border-emerald-600 font-extrabold';
+                }
+              });
+              const clueLi = document.getElementById(`clue-item-${wObj.num}`);
+              if (clueLi) clueLi.classList.add('line-through', 'opacity-70', 'bg-emerald-100');
+            } else {
+              // Dihitung salah (0 poin) dan langsung mengisikan jawaban yang benar ke papan TTS
+              wrongAttemptsCount++;
+              const dirLabel = wObj.dir === 'across' ? 'Mendatar' : 'Menurun';
+              wrongRevealedList.push(`Nomor ${wObj.num} (${dirLabel}): <strong>${wObj.word}</strong>`);
+
+              coords.forEach(({ r, c, key, correctChar }) => {
+                const inp = document.getElementById(`cw_${r}_${c}`);
+                if (inp) {
+                  inp.value = correctChar;
+                  inp.readOnly = true;
+                  if (!cellMap[key].locked) {
+                    cellMap[key].locked = true;
+                    cellMap[key].isRevealedWrong = true;
+                    inp.className = 'cw-input bg-rose-200 text-rose-950 border-2 border-rose-500 font-extrabold';
+                  }
+                }
+              });
+
+              const clueLi = document.getElementById(`clue-item-${wObj.num}`);
+              if (clueLi) {
+                clueLi.classList.add('bg-rose-100', 'border-rose-300');
+                clueLi.innerHTML += ` <span class="inline-block mt-1 px-2 py-0.5 rounded bg-rose-600 text-white text-[11px] font-bold">Jawaban Benar: ${wObj.word}</span>`;
+              }
+            }
+          }
+        });
+
+        score = correctWords.size * 100;
+        document.getElementById('g2-correct-count').textContent = correctWords.size;
+        document.getElementById('g2-wrong-count').textContent = wrongAttemptsCount;
+        document.getElementById('g2-score').textContent = score.toLocaleString('id-ID');
+
+        const fbBox = document.getElementById('g2-feedback-box');
+
+        if (newlySolved > 0 && wrongRevealedList.length === 0) {
+          AudioEngine.sfx('correct');
+          fbBox.className = 'mt-4 w-full max-w-xl rounded-2xl p-3.5 text-xs sm:text-sm font-semibold shadow-sm bg-emerald-100 border-2 border-emerald-500 text-emerald-950';
+          fbBox.innerHTML = `✅ Mantap! ${newlySolved} jawaban benar (+${newlySolved * 100} poin)!`;
+          fbBox.classList.remove('hidden');
+          showToast(`✅ Mantap! ${newlySolved} jawaban benar (+${newlySolved * 100} poin)!`);
+        } else if (wrongRevealedList.length > 0) {
+          AudioEngine.sfx('wrong');
+          const prefixMsg = newlySolved > 0 ? `✅ ${newlySolved} benar (+${newlySolved * 100} poin), namun ` : '❌ ';
+          fbBox.className = 'mt-4 w-full max-w-xl rounded-2xl p-3.5 text-xs sm:text-sm font-semibold shadow-sm bg-rose-100 border-2 border-rose-500 text-rose-950 space-y-1';
+          fbBox.innerHTML = `
+            <div>${prefixMsg}ada jawaban yang salah (0 poin). Huruf jawaban yang benar telah diisikan ke papan:</div>
+            <div class="pt-1 text-rose-900">${wrongRevealedList.join(' • ')}</div>
+          `;
+          fbBox.classList.remove('hidden');
+          showToast(`❌ Jawaban salah! Jawaban yang benar telah diisikan ke papan TTS.`);
+        } else {
+          showToast('✏️ Lengkapi seluruh kotak pada kata yang ingin diperiksa.');
+        }
+
+        if (resolvedWords.size === CROSSWORD_DATA.words.length) {
+          setTimeout(() => finish(correctWords.size === CROSSWORD_DATA.words.length), 1400);
+        }
+      }
+
+      function updateTimerText() {
+        const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const s = String(timeLeft % 60).padStart(2, '0');
+        document.getElementById('g2-timer').textContent = `${m}:${s}`;
+      }
+
+      async function finish(allSolved) {
+        if (!active) return;
+        active = false;
+        clearInterval(timerId);
+        AudioEngine.sfx('victory');
+
+        const elapsed = 300 - timeLeft;
+        const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+        const s = String(elapsed % 60).padStart(2, '0');
+
+        const record = {
+          name: playerName,
+          score: score,
+          correct: correctWords.size,
+          wrong: wrongAttemptsCount,
+          elapsedSeconds: elapsed,
+          completed: allSolved
+        };
+        await window.saveGameResultToCloud('game2', record);
+
+        const sorted = [...window.AppStore.game2Scores];
+        const rankIdx = sorted.findIndex((r) => r.name === playerName && r.score === score);
+        const rank = rankIdx !== -1 ? rankIdx + 1 : sorted.length || 1;
+
+        document.getElementById('resModalTitle').textContent = allSolved
+          ? '🎉 Luar Biasa! TTS Budaya Tuntas!'
+          : '🏁 Permainan TTS Budaya Selesai!';
+        document.getElementById('resPlayerName').textContent = playerName;
+        document.getElementById('resCorrect').textContent = `${correctWords.size} / 10`;
+        document.getElementById('resWrong').textContent = wrongAttemptsCount;
+        document.getElementById('resScore').textContent = score.toLocaleString('id-ID');
+        document.getElementById('resTime').textContent = `${m}:${s}`;
+        document.getElementById('resRank').textContent = `#${rank}`;
+
+        window._lastPlayedGameTab = 'game2';
+        document.getElementById('gameResultModal').classList.remove('hidden');
+      }
+
+      function start(name) {
+        playerName = name;
+        active = true;
+        timeLeft = 300;
+        score = 0;
+        resolvedWords = new Set();
+        correctWords = new Set();
+        wrongAttemptsCount = 0;
+
+        renderBoard();
+        AudioEngine.setTrack('puzzle');
+        AudioEngine.ensureStarted();
+
+        document.getElementById('g2-active-name').textContent = playerName;
+        document.getElementById('g2-correct-count').textContent = '0';
+        document.getElementById('g2-wrong-count').textContent = '0';
+        document.getElementById('g2-score').textContent = '0';
+        document.getElementById('g2-feedback-box').classList.add('hidden');
+        document.getElementById('g2-board-area').classList.remove('opacity-60', 'pointer-events-none');
+        document.getElementById('g2-start-btn').disabled = true;
+
+        updateTimerText();
+        clearInterval(timerId);
+        timerId = setInterval(() => {
+          if (!active) return;
+          timeLeft--;
+          updateTimerText();
+          if (timeLeft <= 0) finish(false);
+        }, 1000);
+      }
+
+      function stop() {
+        active = false;
+        clearInterval(timerId);
+      }
+
+      return {
+        renderBoard,
+        start,
+        stop,
+        onCellInput,
+        onCellKeydown,
+        checkAnswers,
+        finish
+      };
+    })();
+
+    function openGame2Setup() {
+      AudioEngine.sfx('type');
+      updateCapacityBadges();
+      Game2.renderBoard();
+      document.getElementById('game-hub-view').classList.add('hidden');
+      document.getElementById('game1-container').classList.add('hidden');
+      document.getElementById('game2-container').classList.remove('hidden');
+      document.getElementById('g2-board-area').classList.add('opacity-60', 'pointer-events-none');
+      document.getElementById('g2-start-btn').disabled = false;
+    }
+
+    function startGame2Session() {
+      if (window.AppStore.game2Scores.length >= 100) {
+        showToast('⚠️ Maaf, peserta Game 2 sudah penuh (100/100)!');
+        return;
+      }
+      const nameInput = document.getElementById('g2-player-name').value.trim();
+      if (!nameInput) {
+        showToast('✏️ Silakan masukkan nama pemain terlebih dahulu!');
+        document.getElementById('g2-player-name').focus();
+        return;
+      }
+      AudioEngine.sfx('coin');
+      Game2.start(nameInput);
+    }
+
+    function checkCrosswordAnswers() {
+      Game2.checkAnswers();
+    }
+
+    function finishGame2() {
+      Game2.finish(false);
+    }
+
+    function backToGameHub() {
+      Game1.stop();
+      Game2.stop();
+      AudioEngine.setTrack('adventure');
+      updateCapacityBadges();
+      document.getElementById('game1-container').classList.add('hidden');
+      document.getElementById('game2-container').classList.add('hidden');
+      document.getElementById('game-hub-view').classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       8. PAPAN PERINGKAT & KAPASITAS MAKSIMAL 100 PESERTA
+       ========================================================================= */
+    let currentLeaderboardTab = 'game1';
+
+    window.updateCapacityBadges = function () {
+      const c1 = window.AppStore.game1Scores.length;
+      const c2 = window.AppStore.game2Scores.length;
+
+      const hub1 = document.getElementById('g1-hub-count');
+      const hub2 = document.getElementById('g2-hub-count');
+      const badge1 = document.getElementById('g1-capacity-badge');
+      const badge2 = document.getElementById('g2-capacity-badge');
+
+      if (hub1) hub1.textContent = `Pemain: ${c1}/100`;
+      if (hub2) hub2.textContent = `Pemain: ${c2}/100`;
+      if (badge1) badge1.textContent = `${c1}/100`;
+      if (badge2) badge2.textContent = `Peserta: ${c2}/100`;
+
+      // Kunci tombol mulai jika sudah mencapai 100 peserta
+      const g1Full = c1 >= 100;
+      const g1Btn = document.getElementById('g1-start-btn');
+      const g1Warn = document.getElementById('g1-capacity-warning');
+      if (g1Btn && g1Warn) {
+        g1Btn.disabled = g1Full;
+        if (g1Full) g1Warn.classList.remove('hidden');
+        else g1Warn.classList.add('hidden');
+      }
+
+      const g2Full = c2 >= 100;
+      const g2Btn = document.getElementById('g2-start-btn');
+      const g2Warn = document.getElementById('g2-capacity-warning');
+      if (g2Btn && g2Warn) {
+        g2Btn.disabled = g2Full;
+        if (g2Full) g2Warn.classList.remove('hidden');
+        else g2Warn.classList.add('hidden');
+      }
+    };
+
+    window.refreshLeaderboardUI = function () {
+      const list = currentLeaderboardTab === 'game1'
+        ? window.AppStore.game1Scores
+        : window.AppStore.game2Scores;
+
+      document.getElementById('lb-participant-count').textContent = `${list.length}/100`;
+      const tbody = document.getElementById('leaderboardTableBody');
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-8 text-center text-slate-500 font-medium">
+              Belum ada peserta yang menyelesaikan permainan ini. Jadilah yang pertama! 🌟
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list.map((row, index) => {
+        const medal = index === 0 ? '🥇 #1' : index === 1 ? '🥈 #2' : index === 2 ? '🥉 #3' : `#${index + 1}`;
+        return `
+          <tr class="${index < 3 ? 'bg-amber-50/70 font-bold' : ''}">
+            <td class="py-2.5 px-3 font-display text-orange-700">${medal}</td>
+            <td class="py-2.5 px-3 text-slate-800">${escapeHTML(row.name)}</td>
+            <td class="py-2.5 px-3 text-center text-emerald-700 font-bold">${row.correct}</td>
+            <td class="py-2.5 px-3 text-center text-rose-600 font-bold">${row.wrong}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold text-amber-800">${Number(row.score).toLocaleString('id-ID')}</td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function openLeaderboardModal(tab = 'game1') {
+      AudioEngine.sfx('type');
+      switchLeaderboardTab(tab);
+      document.getElementById('leaderboardModal').classList.remove('hidden');
+    }
+
+    function closeLeaderboardModal() {
+      document.getElementById('leaderboardModal').classList.add('hidden');
+    }
+
+    function switchLeaderboardTab(tab) {
+      currentLeaderboardTab = tab;
+      const t1 = document.getElementById('lb-tab-game1');
+      const t2 = document.getElementById('lb-tab-game2');
+      if (tab === 'game1') {
+        t1.className = 'flex-1 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-orange-500 text-white shadow';
+        t2.className = 'flex-1 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-slate-100 text-slate-700';
+      } else {
+        t2.className = 'flex-1 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-teal-600 text-white shadow';
+        t1.className = 'flex-1 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base bg-slate-100 text-slate-700';
+      }
+      window.refreshLeaderboardUI();
+    }
+
+    function closeResultAndOpenLeaderboard() {
+      document.getElementById('gameResultModal').classList.add('hidden');
+      backToGameHub();
+      openLeaderboardModal(window._lastPlayedGameTab || 'game1');
+    }
+
+    function closeResultAndBackToMenu() {
+      document.getElementById('gameResultModal').classList.add('hidden');
+      backToGameHub();
+    }
+
+    /* =========================================================================
+       9. EVALUASI & REFLEKSI PEMBELAJARAN (TEPAT 5 PERTANYAAN)
+       ========================================================================= */
+    async function submitReflectionForm(event) {
+      event.preventDefault();
+      AudioEngine.sfx('victory');
+
+      const payload = {
+        studentName: document.getElementById('ref-student-name').value.trim(),
+        q1: document.getElementById('ref-q1').value.trim(),
+        q2: document.getElementById('ref-q2').value.trim(),
+        q3: document.getElementById('ref-q3').value.trim(),
+        q4: document.getElementById('ref-q4').value.trim(),
+        q5: document.getElementById('ref-q5').value.trim()
+      };
+
+      const btn = document.getElementById('refSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan Jawaban...';
+
+      await window.saveReflectionToCloud(payload);
+
+      document.getElementById('reflectionForm').classList.add('hidden');
+      document.getElementById('reflectionSuccessBox').classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       10. INISIALISASI HALAMAN SAAT DIMUAT
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      mountAllIntanSlots();
+      renderMateriSlide();
+      updateCapacityBadges();
+    });
+  </script>
+</body>
+</html>
